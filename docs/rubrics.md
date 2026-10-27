@@ -1,11 +1,20 @@
-# Versioned qualitative rubrics
+# Shared qualitative anchors and optional specialist rubrics
 
-A rubric anchors category selection for a stated dimension, objective and exposure class. It declares applicability, evidence requirements, limitations and rules. Every rule has an ID, allowed category, decision criteria, counterexample and reference cases. Ambiguous or unmatched evidence yields an unassessed dimension, not the nearest convenient label.
+A short qualitative judgement with reasoning and an honest support basis is legitimate. A textual conclusion is sufficient. Separate likelihood and consequence severity grades may be added when useful; a separately approved specialist rubric is not required for every ordinary qualitative grade.
 
-Likelihood categories: UNLIKELY, POSSIBLE, LIKELY, CERTAIN. Consequence categories: LOW, MEDIUM, HIGH, CRITICAL. Categories are ordinal, not arithmetic values. No universal frequency ranges or loss percentages are asserted here. Any numerical boundary needs its own context and calibration rationale.
+## Shared anchors
 
-A rubric requires independent review before APPROVED status. A reviewer applies the criteria to fictional cases with expected outcomes fixed before implementation. Differences must improve criteria/examples or remain documented limitations. An APPROVED marker in a fixture is synthetic test data, not a production reviewer sign-off.
+| Dimension | Anchor |
+|---|---|
+| Severity LOW | Limited consequence against the stated objective/baseline |
+| Severity MEDIUM | Material consequence that appears manageable under stated conditions |
+| Severity HIGH | Substantial threat to the stated objective; merits an explicit acceptance/limitation rationale |
+| Severity CRITICAL | Potentially fundamental or enduring objective failure under the stated conditions |
+| Likelihood UNLIKELY | Stated mechanism appears less plausible under the selected assumptions |
+| Likelihood POSSIBLE | A plausible mechanism exists under the selected assumptions |
+| Likelihood LIKELY | Reasons support stronger occurrence concern under the stated operating/time context |
+| Likelihood CERTAIN | Occurrence/condition is established in the stated context; do not confuse a deterministic eligibility condition with certain execution |
 
-For a consequence rubric specify affected objective, baseline/exposure denominator and conditional event assumptions. For likelihood specify event and horizon applicability, evidence criteria and treatment assumptions. Assessments cite rubric revision and exact rule; context mismatch invalidates use. Claims of comparability require aligned rubrics, exposures, horizons and control bases.
+These are ordinal reasoning anchors, not frequency ranges, loss percentages or an overall numerical score. Compare aligned baseline usage, scope and purpose and show differences in support. Do not translate qualitative grades into empirical probabilities or multiply ordinal labels. Missing optional depth does not force UNKNOWN when the analyst can form a qualified judgement; uncertainty may instead justify an unknown judgement when necessary.
 
-Confidence is evaluated separately using [evidence](evidence.md). No universal total score or default weighting is supplied. If a suitable approved rubric does not exist, retain descriptive findings and explicit unknown ratings.
+A specialist versioned rubric can be added when a particular comparison, calibration or explicitly rubric-validated result needs it. Its applicability, boundaries, examples and limitations must be justified. Historical v1 rubric-based grades retain their original rules; they do not gate ordinary v2 qualitative work. No real-object calibration or individual-entry rating is supplied here.

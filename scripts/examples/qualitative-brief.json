@@ -1,0 +1,49 @@
+{
+  "subject": {
+    "kind": "PROTOCOL",
+    "label": "Aave V3 supplier pilot (illustrative)"
+  },
+  "purpose": {
+    "question": "Can the selected use be understood and judged under these explicit example assumptions?",
+    "objective": "Explain material exposure without a calibrated rating"
+  },
+  "context": {
+    "preset": {
+      "id": "P:PROTOCOL_SUPPLIER",
+      "revision": "1"
+    },
+    "assumptions": []
+  },
+  "findings": [
+    {
+      "risk": {
+        "id": "R:LIQUIDITY"
+      },
+      "applicability": "APPLICABLE",
+      "judgement": "Withdrawal availability is a relevant condition to watch; no live withdrawal availability is claimed.",
+      "rationale": "The example supports qualitative reasoning; a current numerical observation would be needed only to assert current execution or exposure metrics.",
+      "basis": [
+        {
+          "kind": "ANALYST_JUDGEMENT",
+          "note": "Illustrative method trial, not a current real-object rating or empirical probability."
+        }
+      ]
+    }
+  ],
+  "balance": {
+    "protectiveFactors": [
+      "The selected assumptions avoid introducing unrelated leverage."
+    ],
+    "limitations": [
+      "Current deployment and market state have not been asserted or verified."
+    ]
+  },
+  "conclusion": {
+    "decision": "WATCH",
+    "rationale": "The illustrative use can be considered with the stated limits and targeted monitoring.",
+    "stoppingReason": "Further measurement is not required for this limited explanatory question.",
+    "revisitTriggers": [
+      "A selected assumption changes or a live-position decision is requested."
+    ]
+  }
+}

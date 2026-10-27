@@ -1,19 +1,9 @@
-# Measures and contextual treatment evaluation v1
+# Measures: useful suggestions and stronger effect claims
 
-A reusable measure describes possible action. A contextual treatment evaluation determines whether it is feasible and what effect is supported for a specific assessment. See [methodology](methodology.md) and [assessment](assessment.md).
+A catalogue measure describes reusable possible action. A qualitative finding may suggest it with a short reason and feasibility limits. No implementation/verification dossier is required merely to discuss a plausible response. Unknown costs or efficacy must not be automatically filled as LOW or HIGH.
 
-## Mechanism and actor
+Distinguish PREVENT, DETECT, RESPOND, REDUCE_EXPOSURE, TRANSFER and RECOVER. Monitoring alone does not prove prevention; exiting exposure does not necessarily change protocol-event likelihood. A proposed exit depends on an executable route. A measure can introduce costs, latency or other risks; preserve material trade-offs.
 
-Distinguish PREVENT, DETECT, RESPOND, REDUCE_EXPOSURE, TRANSFER and RECOVER. Multiple functions are possible, but effects need separate justification. Monitoring detects; it does not by itself prove prevention. Exiting a holding reduces exposure without necessarily changing protocol-event likelihood. Transfer depends on coverage and counterparty performance.
+VERIFIED_TREATMENT is a stronger claim. It requires the measure reference, mechanism/affected dimension, actor and authority, prerequisites/conditions, implementation and verification times, criterion and source references. A fractional reduction must be in [0,1]. A qualitative supported-effect statement may be used without inventing a percentage. Verification metadata must be supplied rather than inferred from a catalogue label.
 
-Record applicability, mechanism, affected dimensions (event likelihood, exposure, consequences, recovery), authorized implementing actor, authority evidence, prerequisites, latency, costs/constraints when known, evidence, verification criterion, limitations and introduced risks. Unknown costs or efficacy stay explicitly unknown in the explanation, not default LOW/HIGH.
-
-## Effectiveness state
-
-Use PLANNED, IMPLEMENTED_UNVERIFIED, VERIFIED_EFFECTIVE, INEFFECTIVE or UNKNOWN. Verified effects require verification time, evidence and rationale. A generic measure's percentage claim is not an automatic treatment factor. Evaluate current effects separately from proposed assumptions. Including unverified effects in a proposed/residual state requires both explicit treatment assumptions and labelled assumption evidence; an ineffective treatment cannot receive protection credit. Treatment references must match the exact assessment revision or its declared baseline revision.
-
-A residual assessment references the baseline, control revisions and assumptions. Compare aligned event, objective, exposure basis, horizon and rubric versions. Do not subtract ordinal ratings or combine protection percentages without an approved effect model.
-
-`impactPotential`, `difficulty` and `riskReductionScope` in old catalogue/API records remain legacy descriptive/filter metadata. They do not prove actual effectiveness. Catalogue editorial approval never substitutes for contextual verification.
-
-Review individual measure claims and links only after methodological acceptance; this methodology phase does not validate existing entries.
+No automatic residual-risk subtraction or combination of percentages is performed. ACCEPT with explicit residual risks and revisit triggers is a legitimate conclusion. Use further verification only when it can change the decision or when a verified/quantified effect is asserted. Catalogue measure entries and existing links remain unchanged during this methodology implementation.

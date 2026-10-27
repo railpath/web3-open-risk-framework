@@ -1,0 +1,303 @@
+{
+  "metadata": {
+    "id": "A:QUICK_PILOT",
+    "revision": "1",
+    "author": "synthetic pilot author",
+    "asOf": "2026-10-27T12:00:00Z"
+  },
+  "briefs": [
+    {
+      "subject": {
+        "kind": "PROTOCOL",
+        "label": "Aave V3 supplier pilot (illustrative)"
+      },
+      "purpose": {
+        "question": "Can the selected use be understood and judged under these explicit example assumptions?",
+        "objective": "Explain material exposure without a calibrated rating"
+      },
+      "context": {
+        "preset": {
+          "id": "P:PROTOCOL_SUPPLIER",
+          "revision": "1"
+        },
+        "assumptions": []
+      },
+      "findings": [
+        {
+          "risk": {
+            "id": "R:LIQUIDITY"
+          },
+          "applicability": "APPLICABLE",
+          "judgement": "Withdrawal availability is a relevant condition to watch; no live withdrawal availability is claimed.",
+          "rationale": "The example supports qualitative reasoning; a current numerical observation would be needed only to assert current execution or exposure metrics.",
+          "basis": [
+            {
+              "kind": "ANALYST_JUDGEMENT",
+              "note": "Illustrative method trial, not a current real-object rating or empirical probability."
+            }
+          ]
+        }
+      ],
+      "balance": {
+        "protectiveFactors": [
+          "The selected assumptions avoid introducing unrelated leverage."
+        ],
+        "limitations": [
+          "Current deployment and market state have not been asserted or verified."
+        ]
+      },
+      "conclusion": {
+        "decision": "WATCH",
+        "rationale": "The illustrative use can be considered with the stated limits and targeted monitoring.",
+        "stoppingReason": "Further measurement is not required for this limited explanatory question.",
+        "revisitTriggers": [
+          "A selected assumption changes or a live-position decision is requested."
+        ]
+      }
+    },
+    {
+      "subject": {
+        "kind": "TOKEN",
+        "label": "Native USDC holder pilot (illustrative)"
+      },
+      "purpose": {
+        "question": "Can the selected use be understood and judged under these explicit example assumptions?",
+        "objective": "Explain material exposure without a calibrated rating"
+      },
+      "context": {
+        "preset": {
+          "id": "P:NATIVE_TOKEN_UNLEVERED",
+          "revision": "1"
+        },
+        "assumptions": []
+      },
+      "findings": [
+        {
+          "risk": {
+            "id": "R:RESERVE_STABLECOIN"
+          },
+          "applicability": "APPLICABLE",
+          "judgement": "Issuer and redemption-route dependencies remain relevant under the stated example assumptions.",
+          "rationale": "The example supports qualitative reasoning; a current numerical observation would be needed only to assert current execution or exposure metrics.",
+          "basis": [
+            {
+              "kind": "ANALYST_JUDGEMENT",
+              "note": "Illustrative method trial, not a current real-object rating or empirical probability."
+            }
+          ]
+        }
+      ],
+      "balance": {
+        "protectiveFactors": [
+          "The selected assumptions avoid introducing unrelated leverage."
+        ],
+        "limitations": [
+          "Current deployment and market state have not been asserted or verified."
+        ]
+      },
+      "conclusion": {
+        "decision": "ACCEPT",
+        "rationale": "Residual dependency is explicitly accepted for this hypothetical example, not a recommendation about a real holding.",
+        "stoppingReason": "Further measurement is not required for this limited explanatory question.",
+        "revisitTriggers": [
+          "A selected assumption changes or a live-position decision is requested."
+        ]
+      }
+    },
+    {
+      "subject": {
+        "kind": "PROTOCOL",
+        "label": "Treno borrower teaching example"
+      },
+      "purpose": {
+        "question": "Can the selected use be understood and judged under these explicit example assumptions?",
+        "objective": "Explain material exposure without a calibrated rating"
+      },
+      "context": {
+        "preset": {
+          "id": "P:COLLATERAL_BORROWER",
+          "revision": "1"
+        },
+        "assumptions": []
+      },
+      "findings": [
+        {
+          "risk": {
+            "id": "R:COLLATERAL_LIQUIDATION"
+          },
+          "applicability": "APPLICABLE",
+          "judgement": "The authored repricing step illustrates liquidation eligibility under hypothetical parameters.",
+          "rationale": "The example supports qualitative reasoning; a current numerical observation would be needed only to assert current execution or exposure metrics.",
+          "basis": [
+            {
+              "kind": "ANALYST_JUDGEMENT",
+              "note": "Illustrative method trial, not a current real-object rating or empirical probability."
+            }
+          ],
+          "models": [
+            {
+              "kind": "HEALTH_FACTOR",
+              "id": "initial",
+              "basis": "ASSUMED",
+              "assumptions": [
+                "Hypothetical teaching inputs; debt and threshold held fixed; no execution, fees or probability model."
+              ],
+              "unit": "USD",
+              "inputs": {
+                "collateralValue": 10000,
+                "debtValue": 6000,
+                "liquidationThreshold": 0.8
+              },
+              "result": {
+                "status": "CALCULATED",
+                "value": 1.3333333333333333
+              }
+            },
+            {
+              "kind": "HEALTH_FACTOR",
+              "id": "stress",
+              "basis": "ASSUMED",
+              "assumptions": [
+                "Hypothetical teaching inputs; debt and threshold held fixed; no execution, fees or probability model."
+              ],
+              "unit": "USD",
+              "inputs": {
+                "collateralValue": 7000,
+                "debtValue": 6000,
+                "liquidationThreshold": 0.8
+              },
+              "result": {
+                "status": "CALCULATED",
+                "value": 0.9333333333333333
+              }
+            }
+          ]
+        }
+      ],
+      "balance": {
+        "protectiveFactors": [
+          "The hypothetical borrower could assess a lower debt or additional collateral; feasibility is not verified."
+        ],
+        "limitations": [
+          "Current deployment and market state have not been asserted or verified."
+        ]
+      },
+      "conclusion": {
+        "decision": "WATCH",
+        "rationale": "The illustrative use can be considered with the stated limits and targeted monitoring.",
+        "stoppingReason": "Further measurement is not required for this limited explanatory question.",
+        "revisitTriggers": [
+          "A selected assumption changes or a live-position decision is requested."
+        ]
+      }
+    }
+  ],
+  "resolvedSubject": {
+    "kind": "PROTOCOL",
+    "label": "Synthetic protocol fixture",
+    "identityStatus": "RESOLVED",
+    "reference": "protocol:synthetic",
+    "network": "eip155:1",
+    "deployment": "synthetic-pool",
+    "version": "fixture-v1",
+    "snapshot": "synthetic-block-1"
+  },
+  "supportingRecords": [
+    {
+      "profile": "risk-methodology/v2",
+      "kind": "SOURCE",
+      "id": "E:PILOT_DOC",
+      "revision": "1",
+      "locator": "fixture:primary-source",
+      "supportedClaim": "Synthetic test support only, not an empirical source.",
+      "retrievedAt": "2026-10-27T11:59:00Z"
+    },
+    {
+      "profile": "risk-methodology/v2",
+      "kind": "OBSERVATION",
+      "id": "OBS:COLLATERAL",
+      "revision": "1",
+      "subject": {
+        "kind": "PROTOCOL",
+        "label": "Synthetic protocol fixture",
+        "identityStatus": "RESOLVED",
+        "reference": "protocol:synthetic",
+        "network": "eip155:1",
+        "deployment": "synthetic-pool",
+        "version": "fixture-v1",
+        "snapshot": "synthetic-block-1"
+      },
+      "metric": "collateralValue",
+      "unit": "USD",
+      "status": "VALID",
+      "value": 10000,
+      "observedAt": "2026-10-27T11:59:30Z",
+      "freshnessSeconds": 3600,
+      "sourceRefs": [
+        {
+          "id": "E:PILOT_DOC",
+          "revision": "1"
+        }
+      ],
+      "measurementMode": "POINT"
+    },
+    {
+      "profile": "risk-methodology/v2",
+      "kind": "OBSERVATION",
+      "id": "OBS:DEBT",
+      "revision": "1",
+      "subject": {
+        "kind": "PROTOCOL",
+        "label": "Synthetic protocol fixture",
+        "identityStatus": "RESOLVED",
+        "reference": "protocol:synthetic",
+        "network": "eip155:1",
+        "deployment": "synthetic-pool",
+        "version": "fixture-v1",
+        "snapshot": "synthetic-block-1"
+      },
+      "metric": "debtValue",
+      "unit": "USD",
+      "status": "VALID",
+      "value": 6000,
+      "observedAt": "2026-10-27T11:59:30Z",
+      "freshnessSeconds": 3600,
+      "sourceRefs": [
+        {
+          "id": "E:PILOT_DOC",
+          "revision": "1"
+        }
+      ],
+      "measurementMode": "POINT"
+    },
+    {
+      "profile": "risk-methodology/v2",
+      "kind": "OBSERVATION",
+      "id": "OBS:THRESHOLD",
+      "revision": "1",
+      "subject": {
+        "kind": "PROTOCOL",
+        "label": "Synthetic protocol fixture",
+        "identityStatus": "RESOLVED",
+        "reference": "protocol:synthetic",
+        "network": "eip155:1",
+        "deployment": "synthetic-pool",
+        "version": "fixture-v1",
+        "snapshot": "synthetic-block-1"
+      },
+      "metric": "liquidationThreshold",
+      "unit": "ratio",
+      "status": "VALID",
+      "value": 0.8,
+      "observedAt": "2026-10-27T11:59:30Z",
+      "freshnessSeconds": 3600,
+      "sourceRefs": [
+        {
+          "id": "E:PILOT_DOC",
+          "revision": "1"
+        }
+      ],
+      "measurementMode": "POINT"
+    }
+  ]
+}

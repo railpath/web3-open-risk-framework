@@ -1,25 +1,19 @@
-# Indicator specification and interpretation v1
+# Indicators and optional observations
 
-An indicator is an observation procedure, not a risk rating. Use [methodology](methodology.md). Existing catalogue metadata remains a legacy definition; v1 specifications reference its ID and immutable revision without rewriting the entry.
+Indicators remain shared catalogue definitions. A qualitative assessment may reason about a mechanism without constructing an indicator dataset or fetching a current observation. Add an observation only when it helps the question or supports an explicit measurement claim.
 
-## Numeric specification
+## Background versus current claim
 
-Declare metric, domain, unit, scaling, algorithm, source-selection policy, window, sampling, timezone, observation calendar, aggregation, direction, freshness, quality checks, missing-data and outlier rules. A daily series sampled on every calendar day must declare that calendar; annualization follows the declared sampling basis. Do not apply a universal 252-day factor.
+A v2 observation identifies its subject, metric, unit, measurement mode and status, with optional value/time/freshness metadata and reusable source references. A stale/missing/invalid/conflicting observation can be retained as explicitly labelled background. It cannot establish an asserted current measurement or turn missing data into zero/LOW.
 
-Numeric observations carry the complete subject identity (network, deployment or contract, and operating version as applicable), specification revision, observation time, window, metric/unit/calendar/sampling and evidence IDs. A stable subject ID alone does not authorize reuse after a deployment change. VALID observations alone can be classified. MISSING, STALE, INVALID and CONFLICTING retain reasons and produce unknown, never a default zero or LOW.
+CURRENT_MEASUREMENT requires a VALID numeric observation, resolved observed-subject identity, value/unit, observation time, a freshness policy and source provenance. POINT measurements do not need an invented rolling window. WINDOWED measurements additionally require a positive-duration window ending by observation time, sampling and calendar. Choose units/scaling consistently; annualisation follows the declared sampling basis, not a universal 252-day factor.
 
-## Qualitative specification
+## Dependencies
 
-Use explicit questions, required evidence, coding rules, limitations and freshness. A numeric formula is not required. Preserve the coding rationale with the observed code.
+For direct measurements, identity/configuration must match what is being assessed. Other-object evidence requires an explicit binding with observed-subject reference, relationship role, mechanism, affected exposure and support note. Token issuer conditions can inform a protocol exposure without pretending to measure that protocol's free reserve liquidity. A binding cannot conceal a version mismatch on the same object. No automatic transitive propagation or score aggregation is supplied.
 
-## Threshold policy
+A described-object observation can support qualitative background when its object matches the described context. A current-measurement assertion needs resolved observed identity. Document durable source facts with source/version information and revisit triggers rather than inventing frequent numeric samples.
 
-Keep interpretation separate from measurement. A policy declares its metric/specification revision, context, calibration evidence, unit, domain, explicit bounds/inclusivity and review lifecycle. Only an APPROVED policy with approval recorded by the evaluation time may be used for decision-use classification; drafts remain valid candidates. Exhaustive policies cover their domain once without gaps/overlap; partial policies explicitly return UNKNOWN in gaps. Infinity is an open bound. Missing/stale values are ineligible even if a number is present elsewhere.
+## Detailed interpretation when needed
 
-Synthetic example only: [0,10), [10,20), [20,infinity) assigns exactly 10 to the second interval. These numbers are tests, not recommended risk thresholds.
-
-## Relationship to risk
-
-Use INDICATOR_RELATIONSHIP with role PRECONDITION, EARLY_WARNING, CONTEMPORANEOUS or CONSEQUENCE; dimension, direction, conditions, mechanism, evidence, limitations, lag and dependency group. Observing a consequence does not prove predictive ability. Source quality and causal relevance must be reviewed separately.
-
-No indicator has 100% influence by default. Multiple correlated signals must not automatically compound an assessment. A later quantitative model requires its own approved aggregation/calibration policy.
+For active numerical thresholds use explicit metric/unit/domain, non-overlapping intervals, boundaries, context and support. Existing strict-v1 threshold-policy objects remain available under their original reviewed-use rules. No threshold table, 100% influence or indicator weighting is mandatory for a quick qualitative judgement. Repeated dashboards sharing one feed do not automatically double the evidence or likelihood.

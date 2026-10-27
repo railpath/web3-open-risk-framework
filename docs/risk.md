@@ -1,11 +1,9 @@
-# Reusable risk definition v1
+# Reusable risk definitions
 
-A definition identifies a potential event relative to objectives. It must distinguish trigger → mechanism → consequence pathway → affected party. State applicability boundaries and related but distinct events. A broad theme or an already observed loss alone is not a complete event definition.
+A risk definition identifies trigger → mechanism → consequence pathway → affected party relative to objectives. It is shared across quick qualitative and optionally enriched assessments. Keep stable catalogue IDs and explicit applicability boundaries; categories, scopes, objectives and acting/exposed roles are separate axes.
 
-Use stable ID and immutable revision/content hash. Describe relevant scopes, objectives and actors separately; justify primary/secondary categories using [categories](categories.md). Roles do not establish actual authority without contextual evidence.
+An assessment references relevant entries and states its selected coverage. It need not inspect every catalogue risk to answer a focused question. The definition itself is not a universally valid current rating of every protocol, token or user. Inherited definition-level MEDIUM values stay unreviewed and are not used as assessment defaults.
 
-A definition supplies no universally valid severity or probability. Inherited definition-level ratings remain unreviewed legacy metadata. Subject-specific judgements belong in [assessments](assessment.md), supported by [indicators](indicator.md), [evidence](evidence.md), [rubrics](rubrics.md) and contextual [treatments](measure.md).
+A short conditional judgement can use analyst reasoning and shared qualitative anchors; measurement, specialist calibration and independent review are optional unless claimed. Reuse context presets and support records rather than copying definitions into multiple catalogues. A related ID proves existence, not causality or independent loss potential.
 
-Simple ID arrays are compatibility links. A reviewed indicator relationship must additionally explain role, conditions, direction, mechanism, evidence, lag and dependencies. A resolvable ID proves existence, not relevance.
-
-No production definition, scope, category, rating or link is validated by the methodology release itself. Apply the [review checklist](review.md) only in the subsequent individual-review phase.
+This implementation changes methodology/tooling, not the individual production definitions or their current links. See [methodology](methodology.md), [assessment](assessment.md) and [review](review.md).

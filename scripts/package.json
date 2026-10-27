@@ -5,7 +5,7 @@
   "type": "module",
   "main": "dist/risk-cli.js",
   "scripts": {
-    "build": "tsc",
+    "build": "npm run build --prefix .. && tsc",
     "validate:schema": "npm run risk-cli -- validate schema",
     "validate:references": "npm run risk-cli -- validate references",
     "validate:all": "npm run risk-cli -- validate all",

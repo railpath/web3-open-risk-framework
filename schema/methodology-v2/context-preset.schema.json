@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "type": "string",
+      "const": "risk-methodology/v2"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "kind": {
+      "type": "string",
+      "const": "CONTEXT_PRESET"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "HOLDER",
+        "SUPPLIER",
+        "BORROWER"
+      ]
+    },
+    "leverage": {
+      "type": "string",
+      "enum": [
+        "UNLEVERED",
+        "COLLATERALIZED_BORROWING",
+        "UNSPECIFIED"
+      ]
+    },
+    "assumptions": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    }
+  },
+  "required": [
+    "profile",
+    "id",
+    "revision",
+    "kind",
+    "label",
+    "role",
+    "leverage",
+    "assumptions",
+    "exclusions"
+  ],
+  "additionalProperties": false
+}

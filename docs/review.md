@@ -1,23 +1,17 @@
-# Methodology acceptance and later catalogue review
+# Completion, review and later catalogue validation
 
-## Methodology release gate
+## Ordinary qualitative completion
 
-Technical checks must cover profile/schema parity, applicability, explicit unknowns, rubric and context matching, threshold boundaries, stale/conflicting data, provenance/version traceability, correlated signals and treatment semantics. Reference cases are fictional; they do not calibrate a real protocol or token.
+A coherent qualitative assessment may be COMPLETED without a second reviewer or a full measurement dossier. Require purpose/context, material findings with rationale/basis, a balance of protective factors/limits, and a conclusion with stopping/revisit conditions. Accepting residual risk is valid. DRAFT indicates authoring state, not an excuse to hide contradictions.
 
-An independent second human reviewer must apply the draft rubric to the same fictional cases without copying expected answers. Record reviewer identity, date, independent answers, discrepancies, resolutions and remaining limitations. Until that happens the methodology is technically implemented but independently unaccepted. Do not invent a reviewer or mark approval from automated tests.
+Independent review is optional unless explicitly claimed or required by a chosen use policy. INDEPENDENT_REVIEW requires a distinct declared reviewer, finding scope, review time and supported disposition; no review is generated or inferred. The previous universal second-human release prerequisite is superseded, not marked as completed.
 
-## Subsequent individual-artifact checklist
+## Validator interpretation
 
-Only after methodology acceptance:
+Read structural validity, context consistency, support basis, completion/review status and per-claim outcomes separately. Default qualitative success does not mean measured, calibrated, verified or independently reviewed. Errors block contradictory context or unsupported stronger claims. Warnings/information identify relevant limits without turning all absence of optional detail into an alarm.
 
-1. Define event trigger, mechanism, consequence pathway and affected party.
-2. Establish applicability/exclusions; separate theme, cause, event and consequence.
-3. Check taxonomy, scopes, objectives and actor authority.
-4. Verify material claims and mark assumptions/uncertainty.
-5. Specify indicators, data quality, units/windows, coding rules and calibration where required.
-6. Review typed indicator/risk relationships for direction, role, lag and dependencies.
-7. Review measures for mechanism, prerequisites, implementing actor, verification and limitations.
-8. Remove or substantiate unsupported formula/efficacy claims; do not invent ratings to fill gaps.
-9. Record editorial checklist disposition, reviewer, revision and lifecycle separately from any contextual assessment.
+Representative acceptance cases cover a protocol supplier, native-token holder and deliberately authored borrower shock, plus unknown versus zero debt. Enrichment preserves the same assessment/catalogue identity. Historical v1 tests preserve legacy semantics; new authoring uses the qualitative default.
 
-Then assess specific subjects with actual context and applicable approved rubrics. Editorial approval of a reusable definition is not contextual assessment approval. Legacy ratings and links remain unreviewed until this later process explicitly addresses them.
+## Subsequent item-level phase
+
+After methodology implementation, review the single catalogue's existing risks, indicators and measures for clear mechanism/applicability, taxonomy and roles, useful links, plausible measures and substantiated or labelled claims. Do not require an empirical dossier for every reusable generic definition or copy entries into quick/detailed catalogues. Current production entries remain unreviewed until that separate phase actually reviews them.

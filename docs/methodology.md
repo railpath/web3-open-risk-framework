@@ -1,39 +1,41 @@
-# Risk methodology v1
+# Qualitative-first risk methodology
 
-Profile identifier: `risk-methodology/v1`. Status: implemented technical contracts; independent methodological acceptance pending. This is a proposed operational methodology, not a standards-compliance certification or empirical calibration.
+Default profile: `risk-methodology/v2`. A quick qualitative assessment is a legitimate completed result when its purpose, assumptions, judgement/basis, protective factors/limits and conclusion are clear. It can be enriched later under the same assessment ID with a new revision. There is one catalogue of reusable risks, indicators and measures.
 
-## Purpose and authority
+## Five practical questions
 
-Support independent assessment of protocols, cryptocurrencies and tokens. UI actions and portfolio education are optional consumers. A reusable event definition is not a contextual assessment. Technical schema validity is not evidence of analytical correctness.
+1. What object/question and objective are being assessed?
+2. Which baseline usage assumptions apply, and what differs here?
+3. Which few risks materially affect the conclusion, and why?
+4. Which protective factors or feasible responses matter, and what remains uncertain?
+5. Is the conclusion ACCEPT, WATCH, LIMIT, AVOID or DEFER, and what would change it?
 
-This page and [assessment](assessment.md), [indicator](indicator.md), [measure](measure.md), [rubrics](rubrics.md), [evidence](evidence.md) and [review](review.md) are the normative v1 guidance. Portable contracts live in `../schema/methodology-v1/`. Historical root assessment schemas are legacy read profiles. Existing catalogue records remain unreviewed; adopting this methodology does not validate or change them.
+The authoring input has six short JSON blocks: subject and purpose form the first question, then context, findings, balance and conclusion. Metadata is generated/reused. No universal 28-field evidence dossier, live-data query, implementation revision, specialist rubric, second reviewer or arbitrary future horizon is required. Exact unresolved identity is visible rather than filled with a false version.
 
-## Objects and workflow
+## One catalogue and progressive depth
 
-1. Identify the subject, deployment/network/contract as applicable, operating version, affected party, objective, exposure basis, as-of time and bounded horizon.
-2. Establish applicability: APPLICABLE, NOT_APPLICABLE or UNDETERMINED, with rationale.
-3. Gather reproducible observations; distinguish supported claims from assumptions and document conflicts/coverage.
-4. Apply a named approved rubric separately to event likelihood and conditional consequences. Missing evidence remains an explicit unknown dimension.
-5. Evaluate current/proposed controls, authority to act, feasibility and residual exposure.
-6. Record assessor, independent reviewer, review dates, version references, limitations and re-evaluation triggers.
+Catalogue entries define reusable mechanisms. Assessments reference their stable IDs; context presets contain assumptions, not copies of risks or ratings. New observations, sources, calculations, treatment claims or review metadata belong to optional enrichment of the same assessment. Enrich only the finding that needs it.
 
-Keep event definitions, methodology/rubric versions, indicator definitions, observations, contextual assessments, treatment evaluations and educational scenarios separate. Reference a stable ID and immutable revision/content hash for definitions and rules used. Tickers are display labels, not unique asset identities.
+The three built-in context presets are native-token holding without leverage, protocol supplier without own borrowing in the example, and collateral borrowing. They describe assumptions, not facts about a real user's account. Unknown actual debt remains unknown. Native-token assumptions do not automatically include bridged representations.
 
-## Comparison and aggregation
+## Judgement and stopping rule
 
-The default output is a dimension profile plus evidence, uncertainty and treatment state. No default composite score, ordinal multiplication, automatic ranking or indicator weighting exists. Compare only aligned event/objective, subject/exposure basis, horizon, treatment basis and rubric versions. A later aggregation policy requires a separately approved model, dependency handling and sensitivity tests. Shared indicators are not independent evidence by default.
+Qualitative analyst judgement, labelled assumptions and concise reasoning are supported. Shared [anchors](rubrics.md) help interpretation without a separate approved rubric for every case. Likelihood, consequence severity, support/uncertainty and final decision remain distinct. There is no default aggregate score, multiplication of ordinal labels or default indicator weighting.
 
-## Educational scenarios
+A material unknown merits targeted attention if it could change the conclusion. Missing optional detail, HIGH severity or low support alone does not demand endless research. Explicitly accepting residual risk is valid. Stop when further detail is unlikely to change the conclusion for the stated purpose; record revisit triggers. Do not invent protective factors if none have been identified.
 
-Scenarios are deliberately authored for the concrete situation. The author chooses plausible shocks and declares initial exposures, target mapping, assumptions, ordering and effect basis. No general event-exclusion model, automatic event-combination search or simulation engine is required by this methodology.
+## Claim-sensitive validation
 
-Check local arithmetic against the author's chosen interpretation. A fictional holding worth 100 with a 50% price fall is worth 50; temporary access fraction 0 means accessible value 0, not an additional permanent loss of 50. Recovery has its own basis and sequence. Educational magnitudes are assumptions, not estimated probabilities or conversions of catalogue ratings.
+Ordinary qualitative work needs no independent reviewer. Additional checks apply when specific claims are made: current measurement, exact configuration, empirical probability, verified treatment effect, independent review or live-position applicability. Their requirements apply only to those findings. Removing an unsupported stronger assertion leaves an otherwise coherent qualitative judgement usable.
 
-## Release boundary
+Validators report structure, context, basis, completion/review state and claim checks separately. Contradictions remain errors even in drafts. Optional missing depth does not automatically become LOW, HIGH, red or a global failure. See [assessment](assessment.md), [indicators](indicator.md), [measures](measure.md), [evidence](evidence.md) and [review](review.md).
 
-Fictional reference cases, valid/invalid contract tests and a second human's independent rubric application are required before methodological acceptance. See [review](review.md). Passing software tests does not invent human sign-off. Only after that gate should individual risks, indicators, measures and links be reviewed.
+## Educational scenarios and Treno
 
-References to ISO, COSO and Solvency II in earlier guidance were inspiration, not a verified mapping. No conformance claim or capital model is provided.
+Scenarios are deliberately authored for a concrete learning situation. Declare initial values, selected effects, assumptions, units and sequence. Check the selected arithmetic; no occurrence probability, complete risk grade or universal event-exclusion engine is required. A hypothetical borrower calculation and a live account assertion have different evidence requirements.
 
+A fictional holding worth 100 after a 50% price shock is worth 50; temporary access fraction 0 means accessible value 0, not another permanent price loss of 50. A hypothetical collateral 10000/debt 6000/threshold .80 example has health factor 1.3333; a -30% collateral repricing gives .9333 with debt fixed. These are assumptions, not current protocol settings or execution outcomes.
 
-The registry validator distinguishes structural candidate validity, pending review and contextual-check success. See the host INTEGRITY guide for `validate:methodology` and `--decision-use`. The same context rules run in standalone tooling and core; no validator output independently authenticates source truth or actual human sign-off.
+## Compatibility and scope
+
+Historical `risk-methodology/v1` records retain their strict contracts and CLI semantics. New assessment authoring defaults to v2. Old definition-level MEDIUM ratings are not converted to new assessments. Existing catalogue entries remain unreviewed until the subsequent item-level review. This methodology makes no standards/compliance certification or empirically calibrated real-object rating claim.

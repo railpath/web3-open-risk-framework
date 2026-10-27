@@ -15,7 +15,8 @@ function printUsage(): void {
   risk-cli validate all
   risk-cli template run --input <json-file> [--dry-run] [--max-repair-iterations N]
   risk-cli methodology validate --input <methodology-v1.json>
-  risk-cli methodology validate-registry --input <registry.json> --at <UTC timestamp> [--target ID --revision REV] [--decision-use]
+  risk-cli methodology create --input <brief.json> --author <identity> [--dry-run | --output <new.json>]
+  risk-cli methodology validate-registry --input <registry.json> --at <UTC timestamp> [--target ID --revision REV] [--decision-use --use qualitative|claims] [--require-claim KIND]
 `);
 }
 
@@ -65,6 +66,10 @@ function main(): void {
     process.exit(0);
   }
   const [command, subcommand, ...rest] = args;
+
+  if (command === 'methodology' && subcommand === 'create') {
+    process.exit(runNodeScript(path.join(path.dirname(fileURLToPath(import.meta.url)), 'qualitative-create-cli.js'), rest));
+  }
 
   if (command === 'methodology' && subcommand === 'validate-registry') {
     const script = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..', 'scripts/validate-methodology.mjs');

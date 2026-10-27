@@ -1,5 +1,7 @@
 # Getting Started with the Web3 Open Risk Framework
 
+For new assessments, start with the [qualitative-first methodology](methodology.md) and the [short authoring workflow](assessment.md). The templates below also cover historical catalogue and full-assessment formats; they do not impose the v1 evidence/review requirements on a new v2 qualitative judgement.
+
 Welcome! This guide will help you get up and running with the Web3 Open Risk Framework in under 15 minutes.
 
 ## 🎯 What You'll Learn
@@ -69,9 +71,9 @@ measures: [M:MEASURE_1, M:MEASURE_2]
 
 Read these foundation docs (10 minutes total):
 
-1. **[Philosophy](./docs/philosophy.md)** - Framework principles (3 min)
-2. **[Terminology](./docs/terminology.md)** - Key terms (5 min)
-3. **[Risk Template](./docs/risk.md)** - Structure guide (2 min)
+1. **[Philosophy](./philosophy.md)** - Framework principles (3 min)
+2. **[Terminology](./terminology.md)** - Key terms (5 min)
+3. **[Risk Template](./risk.md)** - Structure guide (2 min)
 
 ---
 
@@ -362,12 +364,12 @@ Want to contribute to the framework? See [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ### Beginner Path
 1. ✅ Complete this guide
-2. 📖 Read [Philosophy](./docs/philosophy.md)
+2. 📖 Read [Philosophy](./philosophy.md)
 3. 🔍 Explore [Demo Examples](../demo/)
 4. ✍️ Create your first risk
 
 ### Intermediate Path
-1. 📊 Study [Assessment Guide](./docs/assessment.md)
+1. 📊 Study [Assessment Guide](./assessment.md)
 2. 🎯 Create full risk-indicator-measure chain
 3. 🔬 Implement quantitative indicators
 4. 🧪 Develop automated monitoring
@@ -376,7 +378,7 @@ Want to contribute to the framework? See [CONTRIBUTING.md](../CONTRIBUTING.md).
 1. 🏗️ Build protocol-specific extension
 2. 🚀 Integrate with live dashboards
 3. 🤖 Automate risk assessments
-4. 🇨🇭 Explore [FIDLEG Extension](./extensions/fidleg/)
+4. 🇨🇭 Explore [FIDLEG Extension](../extensions/fidleg/)
 
 ---
 

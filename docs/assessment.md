@@ -1,27 +1,27 @@
-# Contextual assessment v1
+# Qualitative assessment: default and enrichment
 
-Use [methodology](methodology.md) and the versioned `ASSESSMENT` contract in `../schema/methodology-v1/assessment.schema.json`. Old `assessment.schema.json` and `contextual-assessment.schema.json` remain legacy profiles. New methodology records must explicitly declare `profile: risk-methodology/v1`, kind, ID and revision. No probability/impact/persistence conversion is defined.
+Use `risk-methodology/v2`; the source contracts are core `methodology-v2-contracts.ts` and parity-generated portable schemas in `../schema/methodology-v2/`. Historical full-v1 assessments remain readable; they are not the default authoring form.
 
-## Context and applicability
+## Small default input
 
-Identify protocol deployment, cryptocurrency network or token contract/version; describe the affected party, exposure basis, event, operating state, purpose and horizon. Set as-of, review and validity dates. NOT_APPLICABLE and UNDETERMINED require reasons and prohibit ratings. They do not mean LOW.
+Supply subject label/kind and purpose, a context preset or assumptions, selected risk findings with short judgement/rationale/basis, a balance of protective factors/limits, and a conclusion with stopping reason and revisit triggers. The CLI assigns ID, revision, timestamp, focused-coverage label, described-identity status and finding IDs. Author identity is explicitly supplied. It does not generate grades, independent review, confidence, measurements or an exhaustive coverage claim.
 
-## Dimensions
+An ordinary record can be COMPLETED without independent review. DRAFT is available for a coherent but unfinished record; genuine contradictions fail in either state. Review status is separate: UNREVIEWED, SELF_REVIEWED or INDEPENDENT. Do not treat absence of a reviewer as a global evidence failure.
 
-Likelihood is occurrence of the defined event within the stated horizon and assumptions. Categories are UNLIKELY, POSSIBLE, LIKELY and CERTAIN. CERTAIN requires established occurrence under the stated conditions, not merely high concern. Mark an occurring event as OCCURRING rather than implying a prediction.
+A finding can be APPLICABLE, NOT_APPLICABLE or UNRESOLVED. NOT_APPLICABLE cannot carry a LOW grade. Unresolved actual applicability may support conditional reasoning under stated assumptions; it is not automatically an alarm. A textual judgement is enough. Separate likelihood/severity grades are optional and use the shared qualitative anchors.
 
-Severity is the seriousness of consequences conditional on the event. Assess each objective against its explicit baseline/exposure denominator using LOW, MEDIUM, HIGH or CRITICAL and a named approved [rubric](rubrics.md). It is not overall risk. Do not collapse unrelated objectives into an unexplained maximum/average.
+## Context reuse
 
-Each dimension is ASSESSED with rating, rubric revision, rule ID, evidence IDs and rationale, or INSUFFICIENT_EVIDENCE/NOT_ASSESSED with a reason and no rating. Partial assessment is valid. A rubric that does not fit the exposure cannot justify a category.
+Built-in presets: P:NATIVE_TOKEN_UNLEVERED, P:PROTOCOL_SUPPLIER and P:COLLATERAL_BORROWER, revision 1. They contain role, leverage assumption, assumptions and exclusions only. An explicit override is required when an asserted actual position contradicts the preset. Unknown debt never becomes zero merely because an unlevered example was selected.
 
-Duration/recovery is descriptive: disruption, recovery conditions and reversibility. Event recurrence, consequence duration and investor exposure duration are distinct. Legacy persistence is not automatically translated.
+A general described object does not require a version placeholder. A ticker or unresolved label cannot support an exact live deployment claim. Actual configuration statements require the stated network/deployment or contract, version and snapshot with support. No universal 30-day horizon or recovery estimate is required; an empirical event-probability assertion needs its own event and positive-duration horizon.
 
-## Evidence, treatments and review
+## Enrich the same record
 
-Follow [evidence](evidence.md). Confidence concerns quality/coverage/agreement/model dependence and is not event probability. Assumption-only assessments cannot be presented as evidence-backed comparisons.
+Keep the assessment ID, advance revision and preserve referenced catalogue IDs when adding detail. Supporting SOURCE and OBSERVATION records can be reused across findings/assessments; a finding points to them by ID/revision. No second risk catalogue is created. Historical and new profiles are explicitly dispatched; no silent v1 downgrade or conversion of inherited catalogue ratings occurs.
 
-Declare CURRENT, PROPOSED or RESIDUAL treatment basis and included control revisions. Current credited effects require verification; proposed effects remain assumptions. A residual result references a different assessment revision as its baseline and explains comparability. It cannot cite itself as its own baseline or use a baseline with a later as-of cutoff. A draft/unreviewed baseline is not eligible; a previously approved archived baseline may still be used for historical comparison when its context aligns. Compare deployment identity, event revision, objective/rubric, exposure basis/affected party, purpose and horizon explicitly. Reassess with the same event/horizon/rubric rather than subtracting ordinal grades. See [measure](measure.md).
+Enrichment includes explicit source citations, current observations, configuration assertions, empirical probabilities, verified effects, independently reviewed findings or live-position assertions. A stronger claim must meet its own requirements. Qualitative analyst reasoning does not require a specialist approved rubric or statistical calibration.
 
-Lifecycle is DRAFT, IN_REVIEW, CHANGES_REQUIRED, APPROVED, STALE or SUPERSEDED. Approval needs a reviewer distinct from the assessor, review rationale and time. Re-evaluate when review/validity dates expire, deployment changes, incidents occur or assumptions fail. Historical revisions remain immutable and reproducible.
+The programmatic core API provides parseQualitativeRecord (structure), validateQualitativeAssessment (shared policy, Either Right/Left) and createQualitativeAssessment (short input plus supplied/generated metadata, with validation before completion). CLI candidate creation validates before any exclusive write; use a new file for a later revision.
 
-Structure/semantic parsing does not resolve external evidence or confirm a human review. Core contextual checks additionally resolve rubric/observation/treatment revisions and reject ineligible observations; see the host architecture guide.
+See [rubrics](rubrics.md), [evidence](evidence.md), [review](review.md) and the package INTEGRITY guide for commands and limits. Software checks declared structure/context; it does not authenticate evidence or certify scientific calibration.
