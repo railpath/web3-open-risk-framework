@@ -3,8 +3,8 @@
 ```yaml
 id: I:MARKET_DEPTH
 title: Market Depth
-version: "1.0"
-lastUpdate: 2026-01-14T00:00:00.000Z
+version: '1.0'
+lastUpdate: '2026-01-14T00:00:00.000Z'
 preconditions: []
 methodology: []
 limitations: []
@@ -106,6 +106,6 @@ This indicator is particularly useful for:
 ## Related Risks
 
 - **R:LIQUIDITY_CRISIS** - Primary risk this indicator measures
-- **R:MARKET_MANIPULATION** - Shallow depth enables manipulation
+- **MARKET MANIPULATION (unmodelled demo concept)** - Shallow depth enables manipulation
 - **R:ORACLE_MANIPULATION** - Low depth enables oracle price attacks
-- **R:SLIPPAGE** - Depth directly affects execution quality
+- **SLIPPAGE (unmodelled demo concept)** - Depth directly affects execution quality

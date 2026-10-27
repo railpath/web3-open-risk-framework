@@ -1,18 +1,21 @@
 ```yaml
-actionId: "ACTION:FILE_AML_REPORT_MROS"
-actionType: "FILE_AML_REPORT_MROS"
-relevantArticles: ["GwG_Art6"]
-actionDescription: "File suspicious transaction report with MROS (Money Laundering Reporting Office Switzerland) for MEV exploitation activities that may constitute money laundering or terrorist financing."
-priority: "HIGH"
-dueBy: "24_HOURS"
-responsibleRole: ["COMPLIANCE"]
-requiredDocumentation: [
-  "MROS suspicious transaction report",
-  "Transaction analysis documentation",
-  "Customer due diligence records",
-  "Internal investigation report"
-]
-impactOnClientRelation: "INTERNAL_PROCESSING"
+actionId: ACTION:FILE_AML_REPORT_MROS
+actionType: FILE_AML_REPORT_MROS
+relevantArticles:
+  - GwG_Art6
+actionDescription: >-
+  File suspicious transaction report with MROS (Money Laundering Reporting Office Switzerland) for
+  MEV exploitation activities that may constitute money laundering or terrorist financing.
+priority: HIGH
+dueBy: 24_HOURS
+responsibleRole:
+  - COMPLIANCE
+requiredDocumentation:
+  - MROS suspicious transaction report
+  - Transaction analysis documentation
+  - Customer due diligence records
+  - Internal investigation report
+impactOnClientRelation: INTERNAL_PROCESSING
 ```
 
 # File AML Report with MROS

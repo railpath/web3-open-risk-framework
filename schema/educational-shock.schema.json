@@ -1,0 +1,154 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^S:[A-Z0-9_.]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "const": "EDUCATION"
+    },
+    "riskIds": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^R:[A-Z0-9_.]+$"
+      }
+    },
+    "horizon": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mechanism": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assumptions": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "effects": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "PRICE_CHANGE"
+              },
+              "targetId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "relativeChange": {
+                "type": "number",
+                "minimum": -1
+              }
+            },
+            "required": [
+              "kind",
+              "targetId",
+              "relativeChange"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "ACCESS_FRACTION"
+              },
+              "targetId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fraction": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "kind",
+              "targetId",
+              "fraction"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "YIELD_CHANGE"
+              },
+              "targetId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "percentagePoints": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "kind",
+              "targetId",
+              "percentagePoints"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "RECOVERY_FRACTION"
+              },
+              "targetId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fraction": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "kind",
+              "targetId",
+              "fraction"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "purpose",
+    "riskIds",
+    "horizon",
+    "mechanism",
+    "assumptions",
+    "effects"
+  ],
+  "additionalProperties": false
+}

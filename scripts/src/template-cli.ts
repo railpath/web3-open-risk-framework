@@ -1,10 +1,12 @@
 #!/usr/bin/env node
+import os from 'node:os';
+import { getFilesFromDirectory } from './utils/fileUtils.js';
 
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { generateMarkdown, getTargetPath } from './template/generator.js';
-import { applyRepairIteration, runValidationGates, writeCandidateFile } from './template/repair.js';
+import { runValidationGates, writeCandidateFile } from './template/repair.js';
 import { TemplateInput, TemplateOptions, TemplateProfile, TemplateResult } from './template/types.js';
 
 interface CliArgs {
@@ -30,7 +32,7 @@ function parseArgs(argv: string[]): CliArgs {
   const maxRepairRaw = getArg('--max-repair-iterations');
   const maxRepairIterations = maxRepairRaw ? Number(maxRepairRaw) : 3;
 
-  if (!Number.isFinite(maxRepairIterations) || maxRepairIterations < 0) {
+  if (!Number.isInteger(maxRepairIterations) || maxRepairIterations < 0) {
     throw new Error('--max-repair-iterations must be a non-negative number');
   }
 
@@ -67,71 +69,32 @@ function resolveProfile(input: TemplateInput): TemplateProfile {
 }
 
 function runTemplate(input: TemplateInput, options: TemplateOptions): TemplateResult {
-  const __filename = fileURLToPath(import.meta.url);
-  const scriptDir = path.dirname(__filename);
+  const scriptDir = path.dirname(fileURLToPath(import.meta.url));
   const frameworkRoot = path.resolve(scriptDir, '..', '..');
-  const riskFrameworkRoot = path.resolve(frameworkRoot, '..');
-  const catalogueDir = path.join(riskFrameworkRoot, 'catalogue');
-  const schemaPath = getSchemaPath(frameworkRoot, input);
+  const catalogueDir = process.env.RISK_CATALOGUE_ROOT || path.join(frameworkRoot, '..', 'catalogue');
   const profile = resolveProfile(input);
-
+  const markdown = generateMarkdown(input, { nowDate: new Date().toISOString().split('T')[0], profile });
   const targetPath = getTargetPath(catalogueDir, input);
-  const ctx = {
-    nowDate: new Date().toISOString().split('T')[0],
-    profile
-  };
-
-  const existedBeforeRun = fs.existsSync(targetPath);
-  const originalContent = existedBeforeRun ? fs.readFileSync(targetPath, 'utf8') : null;
-  let candidateMarkdown = generateMarkdown(input, ctx);
-  const changes: string[] = ['Generated initial markdown from template'];
-  const errors: string[] = [];
-  let iterations = 0;
-
-  while (iterations <= options.maxRepairIterations) {
-    writeCandidateFile(targetPath, candidateMarkdown);
-    const validation = runValidationGates(candidateMarkdown, targetPath, schemaPath, scriptDir, catalogueDir);
-    if (validation.schemaValid && validation.referenceValid) {
-      if (options.dryRun) {
-        if (existedBeforeRun && originalContent !== null) {
-          fs.writeFileSync(targetPath, originalContent, 'utf8');
-        } else if (fs.existsSync(targetPath)) {
-          fs.unlinkSync(targetPath);
-        }
-      }
-      return {
-        success: true,
-        outputPath: targetPath,
-        iterations,
-        changes,
-        errors
-      };
+  const id = path.basename(targetPath, '.md');
+  const manifestPath = path.join(catalogueDir, 'migration-manifest.json');
+  const aliases = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')).aliases ?? {} : {};
+  if (getFilesFromDirectory(catalogueDir).includes(id) || aliases[id]) throw new Error('ID already exists or is an alias; template generation never overwrites catalogue entries');
+  const staging = fs.mkdtempSync(path.join(os.tmpdir(), 'risk-template-'));
+  const candidate = path.join(staging, path.basename(targetPath));
+  const changes = ['Generated an explicitly unreviewed operator draft; no estimated fields or semantic repairs'];
+  try {
+    writeCandidateFile(candidate, markdown);
+    const validation = runValidationGates(markdown, candidate, getSchemaPath(frameworkRoot, input), scriptDir, catalogueDir);
+    if (!validation.schemaValid || !validation.referenceValid) return { success: false, outputPath: targetPath, iterations: 0, changes, errors: validation.errors };
+    if (!options.dryRun) {
+      fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+      const descriptor = fs.openSync(targetPath, 'wx');
+      try { fs.writeFileSync(descriptor, markdown, 'utf8'); }
+      catch (error) { fs.unlinkSync(targetPath); throw error; }
+      finally { fs.closeSync(descriptor); }
     }
-
-    errors.push(...validation.errors);
-    if (iterations === options.maxRepairIterations) {
-      break;
-    }
-
-    candidateMarkdown = applyRepairIteration(candidateMarkdown, input, validation.errors, changes);
-    iterations += 1;
-  }
-
-  if (options.dryRun) {
-    if (existedBeforeRun && originalContent !== null) {
-      fs.writeFileSync(targetPath, originalContent, 'utf8');
-    } else if (fs.existsSync(targetPath)) {
-      fs.unlinkSync(targetPath);
-    }
-  }
-
-  return {
-    success: false,
-    outputPath: targetPath,
-    iterations,
-    changes,
-    errors
-  };
+    return { success: true, outputPath: targetPath, iterations: 0, changes, errors: [] };
+  } finally { fs.rmSync(staging, { recursive: true, force: true }); }
 }
 
 function printResult(result: TemplateResult): void {

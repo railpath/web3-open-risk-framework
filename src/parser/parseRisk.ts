@@ -1,3 +1,4 @@
+import { validateRiskMetadata } from './validateRiskMetadata'
 /**
  * Parses a single risk file
  */
@@ -26,6 +27,7 @@ export function parseRisk(filePath: string, options: RiskParserOptions = {}): Ri
     }
     
     const { metadata, markdown } = extractFrontmatterFromCodeblock(content)
+    validateRiskMetadata(metadata)
     const sections = parseMarkdownSections(markdown)
     
     const risk: Risk = {

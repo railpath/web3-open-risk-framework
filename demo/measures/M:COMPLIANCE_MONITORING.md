@@ -5,7 +5,7 @@ id: M:COMPLIANCE_MONITORING
 title: Regulatory Compliance Monitoring System
 type: Measure
 version: '1.0'
-lastUpdate: 2026-01-14T00:00:00.000Z
+lastUpdate: '2026-01-14T00:00:00.000Z'
 impactPotential: MEDIUM
 difficulty: MEDIUM
 riskReductionScope:
@@ -175,8 +175,8 @@ false_positive_rate: "< 20% of alerts"
 
 ## Related Indicators
 
-- **I:REGULATORY_CLARTY_SCORE** - Tracks regulatory environment quality
-- **I:ENFORCEMENT_ACTIVITY** - Monitors regulatory aggressiveness
+- **I:REGULATORY_CLARITY_SCORE** - Tracks regulatory environment quality
+- **ENFORCEMENT ACTIVITY (unmodelled demo concept)** - Monitors regulatory aggressiveness
 
 ## Best Practices
 

@@ -5,7 +5,7 @@ id: M:GOVERNANCE_SAFEGUARDS
 title: Governance Attack Safeguards
 type: Measure
 version: '1.0'
-lastUpdate: 2026-01-14T00:00:00.000Z
+lastUpdate: '2026-01-14T00:00:00.000Z'
 impactPotential: HIGH
 difficulty: HIGH
 riskReductionScope:
@@ -153,13 +153,13 @@ voter_participation: ">= 10% average turnout"
 ## Related Risks
 
 - **R:GOVERNANCE_ATTACK** - Primary risk this measure mitigates
-- **R:FLASH_LOAN_ATTACKS** - Proposal bonds prevent flash loan voting
+- **FLASH LOAN ATTACKS (unmodelled demo concept)** - Proposal bonds prevent flash loan voting
 - **R:SMART_CONTRACT_VULNERABILITY** - Time-locks allow bug detection
 
 ## Related Indicators
 
 - **I:VOTING_CONCENTRATION** - Monitors governance centralization
-- **I:PROPOSAL_VELOCITY** - Tracks governance activity
+- **PROPOSAL VELOCITY (unmodelled demo concept)** - Tracks governance activity
 
 ## Best Practices
 

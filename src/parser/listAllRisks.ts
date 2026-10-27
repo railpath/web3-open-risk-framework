@@ -29,6 +29,7 @@ export function listAllRisks(): Array<{ id: string; title: string; filePath: str
         
         if (yamlMatch) {
           const metadata = yaml.load(yamlMatch[1]) as any
+          if (results.some(r => r.id === metadata.id)) throw new Error(`Duplicate risk ID ${metadata.id}`)
           results.push({
             id: metadata.id,
             title: metadata.title,
@@ -36,7 +37,7 @@ export function listAllRisks(): Array<{ id: string; title: string; filePath: str
           })
         }
       } catch (error) {
-        console.warn(`Skipping invalid risk file: ${file}`, error)
+        throw new Error(`${file}: ${error instanceof Error ? error.message : String(error)}`)
       }
     }
   }

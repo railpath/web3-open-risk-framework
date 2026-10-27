@@ -20,11 +20,8 @@ indicators:
   - I:BID_ASK_SPREAD
   - I:MARKET_DEPTH
   - I:UTILIZATION_RATIO
-  - I:WITHDRAWAL_QUEUE_LENGTH
 measures:
   - M:LIQUIDITY_BUFFERS
-  - M:WITHDRAWAL_LIMITS
-  - M:DIVERSIFIED_LIQUIDITY_SOURCES
 severity: CRITICAL
 probability: MEDIUM
 impact: CATASTROPHIC
@@ -80,18 +77,18 @@ Indicators for liquidity crisis risk:
 - **I:BID_ASK_SPREAD**: Spread widening indicates liquidity stress
 - **I:MARKET_DEPTH**: Available liquidity at various price levels
 - **I:UTILIZATION_RATIO**: Percentage of available capital borrowed
-- **I:WITHDRAWAL_QUEUE_LENGTH**: Pending withdrawal requests
-- **I:LIQUIDITY_CONCENTRATION**: Dependency on few liquidity providers
+- **WITHDRAWAL QUEUE LENGTH (unmodelled demo concept)**: Pending withdrawal requests
+- **LIQUIDITY CONCENTRATION (unmodelled demo concept)**: Dependency on few liquidity providers
 
 ## Measures
 
 Potential mitigation strategies:
 
 - **M:LIQUIDITY_BUFFERS**: Reserve capital for redemptions
-- **M:WITHDRAWAL_LIMITS**: Rate limiting on large withdrawals
-- **M:DIVERSIFIED_LIQUIDITY_SOURCES**: Multiple DEX and CEX integrations
-- **M:DYNAMIC_INTEREST_RATES**: Incentivize supply during stress
-- **M:CIRCUIT_BREAKERS**: Temporary halts during extreme conditions
+- **WITHDRAWAL LIMITS (unmodelled demo concept)**: Rate limiting on large withdrawals
+- **DIVERSIFIED LIQUIDITY SOURCES (unmodelled demo concept)**: Multiple DEX and CEX integrations
+- **DYNAMIC INTEREST RATES (unmodelled demo concept)**: Incentivize supply during stress
+- **CIRCUIT BREAKERS (unmodelled demo concept)**: Temporary halts during extreme conditions
 
 ## Related Risks
 

@@ -5,7 +5,7 @@ id: M:LIQUIDITY_BUFFERS
 title: Strategic Liquidity Reserve System
 type: Measure
 version: '1.0'
-lastUpdate: 2026-01-14T00:00:00.000Z
+lastUpdate: '2026-01-14T00:00:00.000Z'
 impactPotential: HIGH
 difficulty: MEDIUM
 riskReductionScope:
@@ -185,12 +185,12 @@ opportunity_cost: "< 3% annual drag on yields"
 
 - **R:LIQUIDITY_CRISIS** - Primary risk this measure mitigates
 - **R:DECREASING_YIELD** - Buffers reduce overall yield
-- **R:BANK_RUN** - Prevents bank run scenarios
+- **BANK RUN (unmodelled demo concept)** - Prevents bank run scenarios
 
 ## Related Indicators
 
 - **I:UTILIZATION_RATIO** - Monitors liquidity stress
-- **I:WITHDRAWAL_QUEUE_LENGTH** - Early warning signal
+- **WITHDRAWAL QUEUE LENGTH (unmodelled demo concept)** - Early warning signal
 - **I:BID_ASK_SPREAD** - Market liquidity indicator
 
 ## Best Practices

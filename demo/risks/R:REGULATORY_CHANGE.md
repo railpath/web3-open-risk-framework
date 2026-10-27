@@ -21,11 +21,8 @@ objectives:
     goal: MITIGATE
 indicators:
   - I:REGULATORY_CLARITY_SCORE
-  - I:JURISDICTIONAL_EXPOSURE
 measures:
   - M:COMPLIANCE_MONITORING
-  - M:LEGAL_STRUCTURE
-  - M:GEOGRAPHIC_DIVERSIFICATION
 severity: HIGH
 probability: HIGH
 impact: CATASTROPHIC
@@ -79,22 +76,22 @@ Compliance monitoring, legal structuring, and geographic diversification are ess
 Indicators for regulatory change risk:
 
 - **I:REGULATORY_CLARITY_SCORE**: Assessment of regulatory framework clarity
-- **I:JURISDICTIONAL_EXPOSURE**: Concentration in high-risk jurisdictions
-- **I:COMPLIANCE_GAP**: Distance from regulatory requirements
-- **I:ENFORCEMENT_ACTIVITY**: Rate of regulatory actions in sector
+- **JURISDICTIONAL EXPOSURE (unmodelled demo concept)**: Concentration in high-risk jurisdictions
+- **COMPLIANCE GAP (unmodelled demo concept)**: Distance from regulatory requirements
+- **ENFORCEMENT ACTIVITY (unmodelled demo concept)**: Rate of regulatory actions in sector
 
 ## Measures
 
 Potential mitigation strategies:
 
 - **M:COMPLIANCE_MONITORING**: Continuous regulatory surveillance
-- **M:LEGAL_STRUCTURE**: Appropriate corporate and legal frameworks
-- **M:GEOGRAPHIC_DIVERSIFICATION**: Multi-jurisdiction operations
-- **M:REGULATORY_ENGAGEMENT**: Proactive dialogue with regulators
-- **M:COMPLIANCE_BUFFER**: Conservative interpretation of requirements
+- **LEGAL STRUCTURE (unmodelled demo concept)**: Appropriate corporate and legal frameworks
+- **GEOGRAPHIC DIVERSIFICATION (unmodelled demo concept)**: Multi-jurisdiction operations
+- **REGULATORY ENGAGEMENT (unmodelled demo concept)**: Proactive dialogue with regulators
+- **COMPLIANCE BUFFER (unmodelled demo concept)**: Conservative interpretation of requirements
 
 ## Related Risks
 
 - **R:GOVERNANCE_ATTACK**: Regulatory pressure can influence governance
 - **R:LIQUIDITY_CRISIS**: Regulatory actions can trigger liquidity events
-- **R:COUNTERPARTY_RISK**: Regulated entities may freeze relationships
+- **COUNTERPARTY RISK (unmodelled demo concept)**: Regulated entities may freeze relationships

@@ -14,6 +14,8 @@ function printUsage(): void {
   risk-cli validate references
   risk-cli validate all
   risk-cli template run --input <json-file> [--dry-run] [--max-repair-iterations N]
+  risk-cli methodology validate --input <methodology-v1.json>
+  risk-cli methodology validate-registry --input <registry.json> --at <UTC timestamp> [--target ID --revision REV] [--decision-use]
 `);
 }
 
@@ -37,8 +39,9 @@ function runValidate(mode: ValidateMode): number {
 
   const schemaScript = path.join(rootScriptsDir, 'validate-markdown.mjs');
   const referencesScript = path.join(rootScriptsDir, 'validate-references.mjs');
+  const qualityScript = path.join(rootScriptsDir, 'validate-quality.mjs');
 
-  if (!fs.existsSync(schemaScript) || !fs.existsSync(referencesScript)) {
+  if (!fs.existsSync(schemaScript) || !fs.existsSync(referencesScript) || !fs.existsSync(qualityScript)) {
     console.error('Cannot locate root catalogue validator scripts in packages/risk-catalogue/scripts.');
     return 1;
   }
@@ -48,7 +51,11 @@ function runValidate(mode: ValidateMode): number {
 
   const schemaExit = runValidate('schema');
   if (schemaExit !== 0) return schemaExit;
-  return runValidate('references');
+  const referenceExit = runValidate('references');
+  if (referenceExit !== 0) return referenceExit;
+  const qualityExit = runNodeScript(qualityScript);
+  if (qualityExit !== 0) return qualityExit;
+  return runNodeScript(path.join(rootScriptsDir, 'validate-methodology.mjs'));
 }
 
 function main(): void {
@@ -58,6 +65,15 @@ function main(): void {
     process.exit(0);
   }
   const [command, subcommand, ...rest] = args;
+
+  if (command === 'methodology' && subcommand === 'validate-registry') {
+    const script = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..', 'scripts/validate-methodology.mjs');
+    process.exit(runNodeScript(script, rest));
+  }
+
+  if (command === 'methodology' && subcommand === 'validate') {
+    process.exit(runNodeScript(path.join(path.dirname(fileURLToPath(import.meta.url)), 'methodology-cli.js'), rest));
+  }
 
   if (command === 'validate') {
     if (subcommand !== 'schema' && subcommand !== 'references' && subcommand !== 'all') {

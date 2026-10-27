@@ -1,0 +1,175 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^A:[A-Z0-9_.]+$"
+    },
+    "riskId": {
+      "type": "string",
+      "pattern": "^R:[A-Z0-9_.]+$"
+    },
+    "subject": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "PROTOCOL",
+            "CRYPTOCURRENCY",
+            "TOKEN"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "network": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "format": "date"
+    },
+    "assessedBy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decisionPurpose": {
+      "type": "string",
+      "enum": [
+        "DUE_DILIGENCE",
+        "MONITORING",
+        "REPORTING"
+      ]
+    },
+    "operatingState": {
+      "type": "string",
+      "minLength": 1
+    },
+    "exposure": {
+      "type": "string",
+      "minLength": 1
+    },
+    "horizon": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "SOURCE"
+              },
+              "reference": {
+                "type": "string",
+                "format": "uri"
+              },
+              "observedOn": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "format": "date"
+              }
+            },
+            "required": [
+              "kind",
+              "reference",
+              "observedOn"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "ASSUMPTION"
+              },
+              "reference": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "kind",
+              "reference"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "uncertainty": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ratingRationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ]
+    },
+    "likelihood": {
+      "type": "string",
+      "enum": [
+        "UNLIKELY",
+        "POSSIBLE",
+        "LIKELY",
+        "CERTAIN"
+      ]
+    },
+    "persistence": {
+      "type": "string",
+      "enum": [
+        "TEMPORARY",
+        "OCCASIONAL",
+        "PERSISTENT"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "riskId",
+    "subject",
+    "date",
+    "assessedBy",
+    "decisionPurpose",
+    "operatingState",
+    "exposure",
+    "horizon",
+    "evidence",
+    "uncertainty",
+    "ratingRationale",
+    "severity",
+    "likelihood",
+    "persistence"
+  ],
+  "additionalProperties": false
+}

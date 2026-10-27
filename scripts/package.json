@@ -14,7 +14,8 @@
     "dev": "ts-node --esm src/validate-markdown.ts",
     "dev-references": "ts-node --esm src/validate-references.ts",
     "dev-template": "ts-node --esm src/template-cli.ts",
-    "dev-risk-cli": "ts-node --esm src/risk-cli.ts"
+    "dev-risk-cli": "ts-node --esm src/risk-cli.ts",
+    "test": "npm run build && node --test test/*.test.mjs"
   },
   "dependencies": {
     "ajv": "^8.12.0",

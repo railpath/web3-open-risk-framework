@@ -3,8 +3,8 @@
 ```yaml
 id: I:REGULATORY_CLARITY_SCORE
 title: Regulatory Clarity Score
-version: "1.0"
-lastUpdate: 2026-01-14T00:00:00.000Z
+version: '1.0'
+lastUpdate: '2026-01-14T00:00:00.000Z'
 preconditions: []
 methodology: []
 limitations: []

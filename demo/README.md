@@ -103,3 +103,11 @@ node scripts/validate-references.mjs
 ---
 
 *These examples provide a foundation for building comprehensive Web3 risk catalogues. Use them as inspiration and starting points for your own implementations.*
+
+
+## Example status
+
+This directory contains illustrative framework profiles, not calibrated production assessments. Example ratings, observation values, thresholds and legal narratives require independent verification before real-world use. Production catalogue validation is a separate command from demo validation; the demo commands execute the actual demo directories. Specialized owner labels are retained explicitly in the canonical vocabulary rather than silently mapped to different actors.
+
+
+Four incompatible historical regulatory profiles are explicitly inactive (`profileStatus: UNREVIEWED_LEGACY`). Their former payloads and unverified legal claims are preserved in legacy-regulatory-profile-register.json. The historical .FIDLEG identifiers remain stable, but do not enable an active compliance profile. The validator refuses legacy records that still contain active regulatory metadata; it does not fabricate missing legal triggers, actions, deadlines or compliance conclusions.

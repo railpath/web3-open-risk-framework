@@ -1,0 +1,402 @@
+[
+  {
+    "profile": "risk-methodology/v1",
+    "revision": "synthetic-1",
+    "id": "SPEC:SYNTHETIC",
+    "kind": "INDICATOR_SPECIFICATION",
+    "indicator": {
+      "id": "I:SYNTHETIC",
+      "revision": "synthetic-1"
+    },
+    "specification": {
+      "type": "NUMERIC",
+      "metric": "synthetic-stress",
+      "unit": "fixture-unit",
+      "scaling": "identity",
+      "algorithm": "synthetic observation, no real financial meaning",
+      "domain": {
+        "minimum": 0,
+        "maximum": null
+      },
+      "orientation": "INCREASING",
+      "sourceSelection": "fictional test feed",
+      "windowSeconds": 3600,
+      "sampling": "hourly",
+      "timezone": "UTC",
+      "calendar": "all-calendar-hours",
+      "aggregation": "latest",
+      "freshnessSeconds": 3600,
+      "qualityChecks": [
+        "finite synthetic values"
+      ],
+      "missingData": "UNKNOWN",
+      "outlierPolicy": "mark invalid"
+    }
+  },
+  {
+    "profile": "risk-methodology/v1",
+    "revision": "synthetic-1",
+    "id": "POLICY:SYNTHETIC",
+    "kind": "THRESHOLD_POLICY",
+    "indicatorSpecification": {
+      "id": "SPEC:SYNTHETIC",
+      "revision": "synthetic-1"
+    },
+    "metric": "synthetic-stress",
+    "unit": "fixture-unit",
+    "context": "fictional unit tests only",
+    "calibrationEvidenceIds": [
+      "E:SYNTHETIC"
+    ],
+    "domain": {
+      "minimum": 0,
+      "maximum": null
+    },
+    "exhaustive": true,
+    "unclassified": "UNKNOWN",
+    "bands": [
+      {
+        "label": "LOW",
+        "lower": 0,
+        "upper": 10,
+        "lowerInclusive": true,
+        "upperInclusive": false
+      },
+      {
+        "label": "MEDIUM",
+        "lower": 10,
+        "upper": 20,
+        "lowerInclusive": true,
+        "upperInclusive": false
+      },
+      {
+        "label": "HIGH",
+        "lower": 20,
+        "upper": null,
+        "lowerInclusive": true,
+        "upperInclusive": false
+      }
+    ],
+    "review": {
+      "status": "APPROVED",
+      "reviewedBy": "fictional second reviewer, not an actual sign-off",
+      "reviewedAt": "2026-10-27T11:00:00Z",
+      "reviewRationale": "Synthetic contract fixture only"
+    }
+  },
+  {
+    "profile": "risk-methodology/v1",
+    "revision": "synthetic-1",
+    "id": "OBS:SYNTHETIC",
+    "kind": "OBSERVATION",
+    "indicatorSpecification": {
+      "id": "SPEC:SYNTHETIC",
+      "revision": "synthetic-1"
+    },
+    "observedAt": "2026-10-27T10:00:00Z",
+    "window": {
+      "start": "2026-10-27T09:00:00Z",
+      "end": "2026-10-27T10:00:00Z"
+    },
+    "evidenceIds": [
+      "E:SYNTHETIC"
+    ],
+    "result": {
+      "status": "VALID",
+      "value": {
+        "type": "NUMERIC",
+        "value": 10,
+        "metric": "synthetic-stress",
+        "unit": "fixture-unit",
+        "calendar": "all-calendar-hours",
+        "sampling": "hourly"
+      }
+    },
+    "subject": {
+      "kind": "TOKEN",
+      "id": "synthetic-token",
+      "network": "fictional-network",
+      "contract": "fictional-contract",
+      "version": "fictional-v1"
+    }
+  },
+  {
+    "profile": "risk-methodology/v1",
+    "revision": "synthetic-1",
+    "id": "RUBRIC:SYNTHETIC_LIKELIHOOD",
+    "kind": "RUBRIC",
+    "status": "APPROVED",
+    "dimension": "LIKELIHOOD",
+    "objective": "EVENT_OCCURRENCE",
+    "exposureClass": "fictional-unlevered-holding",
+    "applicability": "fictional acceptance examples only",
+    "evidenceRequirements": [
+      "explicit test assumptions"
+    ],
+    "limitations": "not an empirical calibration or a human-reviewed production rubric",
+    "rules": [
+      {
+        "id": "RULE:SYNTHETIC",
+        "category": "POSSIBLE",
+        "criteria": "The fictional case explicitly states this consequence or possibility under its assumptions. No inference about real objects.",
+        "counterexample": "Missing assumptions cannot justify a category.",
+        "referenceCaseIds": [
+          "CASE:SYNTHETIC"
+        ]
+      }
+    ],
+    "review": {
+      "status": "APPROVED",
+      "reviewedBy": "fictional second reviewer, not an actual sign-off",
+      "reviewedAt": "2026-10-27T11:00:00Z",
+      "reviewRationale": "Synthetic contract fixture only"
+    }
+  },
+  {
+    "profile": "risk-methodology/v1",
+    "revision": "synthetic-1",
+    "id": "RUBRIC:SYNTHETIC_CONSEQUENCE",
+    "kind": "RUBRIC",
+    "status": "APPROVED",
+    "dimension": "CONSEQUENCE",
+    "objective": "VALUE",
+    "exposureClass": "fictional-unlevered-holding",
+    "applicability": "fictional acceptance examples only",
+    "evidenceRequirements": [
+      "explicit test assumptions"
+    ],
+    "limitations": "not an empirical calibration or a human-reviewed production rubric",
+    "rules": [
+      {
+        "id": "RULE:SYNTHETIC",
+        "category": "HIGH",
+        "criteria": "The fictional case explicitly states this consequence or possibility under its assumptions. No inference about real objects.",
+        "counterexample": "Missing assumptions cannot justify a category.",
+        "referenceCaseIds": [
+          "CASE:SYNTHETIC"
+        ]
+      }
+    ],
+    "review": {
+      "status": "APPROVED",
+      "reviewedBy": "fictional second reviewer, not an actual sign-off",
+      "reviewedAt": "2026-10-27T11:00:00Z",
+      "reviewRationale": "Synthetic contract fixture only"
+    }
+  },
+  {
+    "profile": "risk-methodology/v1",
+    "revision": "synthetic-1",
+    "id": "A:SYNTHETIC_V1",
+    "kind": "ASSESSMENT",
+    "risk": {
+      "id": "R:SYNTHETIC",
+      "revision": "synthetic-1"
+    },
+    "methodology": {
+      "id": "risk-methodology",
+      "revision": "v1"
+    },
+    "subject": {
+      "kind": "TOKEN",
+      "id": "synthetic-token",
+      "network": "fictional-network",
+      "contract": "fictional-contract",
+      "version": "fictional-v1"
+    },
+    "eventDefinition": "fictional test event",
+    "eventState": "POTENTIAL",
+    "operatingState": "fictional",
+    "exposure": {
+      "description": "fictional holding",
+      "basis": "fictional-unlevered-holding",
+      "affectedParty": "fictional learner"
+    },
+    "decisionPurpose": "DUE_DILIGENCE",
+    "asOf": "2026-10-27T10:30:00Z",
+    "horizon": {
+      "start": "2026-10-27T10:30:00Z",
+      "end": "2026-11-27T10:30:00Z"
+    },
+    "applicability": {
+      "status": "APPLICABLE",
+      "rationale": "fictional fixture"
+    },
+    "evidence": [
+      {
+        "id": "E:SYNTHETIC",
+        "kind": "ASSUMPTION",
+        "claim": "fictional conditions only",
+        "scope": "test-only",
+        "limitations": "no empirical support",
+        "invalidationTrigger": "any application outside test"
+      }
+    ],
+    "observationRefs": [
+      {
+        "id": "OBS:SYNTHETIC",
+        "revision": "synthetic-1"
+      }
+    ],
+    "evidenceBasis": "ASSUMPTION_BASED",
+    "confidence": {
+      "level": "LOW",
+      "quality": "synthetic",
+      "coverage": "fixture-only",
+      "agreement": "not independently reviewed",
+      "modelDependence": "entirely assumed",
+      "conflicts": [],
+      "limitations": "not an actual assessment"
+    },
+    "likelihood": {
+      "status": "ASSESSED",
+      "rating": "POSSIBLE",
+      "rubric": {
+        "id": "RUBRIC:SYNTHETIC_LIKELIHOOD",
+        "revision": "synthetic-1"
+      },
+      "ruleId": "RULE:SYNTHETIC",
+      "evidenceIds": [
+        "E:SYNTHETIC"
+      ],
+      "rationale": "Explicit synthetic assumption, not real protocol evidence"
+    },
+    "consequences": [
+      {
+        "objective": "VALUE",
+        "baseline": "fictional initial value 100",
+        "consequenceDescription": "fictional conditional loss",
+        "judgement": {
+          "status": "ASSESSED",
+          "rating": "HIGH",
+          "rubric": {
+            "id": "RUBRIC:SYNTHETIC_CONSEQUENCE",
+            "revision": "synthetic-1"
+          },
+          "ruleId": "RULE:SYNTHETIC",
+          "evidenceIds": [
+            "E:SYNTHETIC"
+          ],
+          "rationale": "Explicit synthetic assumption, not real protocol evidence"
+        }
+      }
+    ],
+    "durationAndRecovery": {
+      "disruption": "unknown hypothetical duration",
+      "recoveryConditions": "not assumed",
+      "reversibility": "UNKNOWN"
+    },
+    "treatmentState": {
+      "basis": "CURRENT",
+      "includedTreatments": [],
+      "assumptions": [],
+      "comparabilityRationale": "no treatment credit"
+    },
+    "assessor": "fictional assessor, not actual sign-off",
+    "lifecycle": {
+      "status": "APPROVED",
+      "reviewedBy": "fictional second reviewer, not an actual sign-off",
+      "reviewedAt": "2026-10-27T11:00:00Z",
+      "reviewRationale": "Synthetic contract fixture only"
+    },
+    "validUntil": "2026-11-27T10:30:00Z",
+    "reviewAt": "2026-11-01T10:30:00Z",
+    "reviewTriggers": [
+      "fixture assumptions changed"
+    ]
+  },
+  {
+    "profile": "risk-methodology/v1",
+    "revision": "synthetic-1",
+    "id": "TREATMENT:SYNTHETIC",
+    "kind": "TREATMENT_EVALUATION",
+    "measure": {
+      "id": "M:SYNTHETIC",
+      "revision": "synthetic-1"
+    },
+    "assessment": {
+      "id": "A:SYNTHETIC_V1",
+      "revision": "synthetic-1"
+    },
+    "functions": [
+      "REDUCE_EXPOSURE"
+    ],
+    "applicability": {
+      "status": "APPLICABLE",
+      "rationale": "synthetic exit example"
+    },
+    "mechanism": "exit holding; protocol unchanged",
+    "affectedDimensions": [
+      "EXPOSURE"
+    ],
+    "implementingActor": "fictional investor",
+    "authorityEvidence": "fictional key control",
+    "prerequisites": [
+      "fictional executable exit"
+    ],
+    "latency": "unknown",
+    "costsAndConstraints": "unknown",
+    "evidenceIds": [],
+    "verificationCriterion": "fictional position balance zero",
+    "limitations": "not tested on any real protocol",
+    "introducedRisks": [
+      "fictional execution slippage"
+    ],
+    "effectiveness": {
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "reason": "synthetic, no verification"
+    }
+  },
+  {
+    "profile": "risk-methodology/v1",
+    "revision": "synthetic-1",
+    "id": "REL:SYNTHETIC",
+    "kind": "INDICATOR_RELATIONSHIP",
+    "indicator": {
+      "id": "I:SYNTHETIC",
+      "revision": "synthetic-1"
+    },
+    "risk": {
+      "id": "R:SYNTHETIC",
+      "revision": "synthetic-1"
+    },
+    "role": "EARLY_WARNING",
+    "dimension": "LIKELIHOOD",
+    "direction": "INCREASING",
+    "conditions": "fictional only",
+    "mechanism": "assumed test mechanism",
+    "evidenceIds": [
+      "E:SYNTHETIC"
+    ],
+    "limitations": "no causal evidence",
+    "lag": "unknown",
+    "dependencyGroup": "synthetic-common-condition",
+    "review": {
+      "status": "DRAFT",
+      "reason": "fictional only"
+    }
+  },
+  {
+    "profile": "risk-methodology/v1",
+    "revision": "synthetic-1",
+    "id": "REVIEW:SYNTHETIC",
+    "kind": "EDITORIAL_REVIEW",
+    "artifact": {
+      "id": "R:SYNTHETIC",
+      "revision": "synthetic-1"
+    },
+    "reviewer": "fictional reviewer",
+    "reviewedAt": "2026-10-27T11:00:00Z",
+    "checklist": [
+      {
+        "criterion": "fictional mechanism",
+        "disposition": "GAP",
+        "rationale": "not a real record"
+      }
+    ],
+    "lifecycle": {
+      "status": "CHANGES_REQUIRED",
+      "reason": "fixture only"
+    }
+  }
+]

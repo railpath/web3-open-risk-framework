@@ -1,96 +1,11 @@
-#  Risk Template
+# Reusable risk definition v1
 
-Each risk is defined in its own Markdown file using the following structure. This format is both human-readable and machine-parsable, allowing use in dashboards, rule engines, or documentation.
+A definition identifies a potential event relative to objectives. It must distinguish trigger → mechanism → consequence pathway → affected party. State applicability boundaries and related but distinct events. A broad theme or an already observed loss alone is not a complete event definition.
 
-The goal is to capture not only the **what**, but also the **why**, **who**, and how behind each risk.
+Use stable ID and immutable revision/content hash. Describe relevant scopes, objectives and actors separately; justify primary/secondary categories using [categories](categories.md). Roles do not establish actual authority without contextual evidence.
 
-Fields marked with **(optional)** can be skipped to create a quick, initial version of the risk entry. These can later be completed for a more detailed assessment.
+A definition supplies no universally valid severity or probability. Inherited definition-level ratings remain unreviewed legacy metadata. Subject-specific judgements belong in [assessments](assessment.md), supported by [indicators](indicator.md), [evidence](evidence.md), [rubrics](rubrics.md) and contextual [treatments](measure.md).
 
-##  Quick Version
+Simple ID arrays are compatibility links. A reviewed indicator relationship must additionally explain role, conditions, direction, mechanism, evidence, lag and dependencies. A resolvable ID proves existence, not relevance.
 
-To quickly document a risk, you only need to complete:
-
-- id
-- title
-- category
-- type
-- description
-
-The other sections can then be filled in later, based on your priorities or resources.
-
-##  Metadata (mandatory)
-
-```yaml
-id: "R:RISK-TITLE"
-title: Example Risk Title
-category: CONTRACT
-type: HYBRID
-scope: ASSET
-owner: INVESTOR
-severity: MEDIUM
-probability: MEDIUM
-objectives:
-  - type: VALUE
-    direction: DECREASE
-    goal: INCREASE
-  - type: TRUST
-    direction: DECREASE
-    goal: INCREASE
-indicators:
-  - I:UTILIZATION_RATIO
-  - I:LENDING_APY_TREND
-measures:
-  - M:SUBSTITUTION
-  - M:HEDGING
-```
-
-##  Description
-
-Clearly define the risk. What exactly can go wrong? What is the core issue that makes this a threat or vulnerability?
-
-##  Context (optional)
-
-Give background.
-Why does this risk exist in the first place? What makes it relevant in Web3 or in this particular setup?
-
-Examples:
-
-- Technical decisions
-- Governance structure
-- Economic design
-- User behavior
-
-##  Indicators (optional)
-
-Indicators are defined in a separate file and linked to this risk by ID. Use this section to show the link explicitly here.
-
-Indicators are defined in a separate file and linked to this risk by ID.
-Each indicator can influence different risk dimensions such as severity, likelihood, or persistence.
-
-Link indicator ids in the YAML `indicators` list (`I:…` strings).
-
-##  Measures (optional)
-
-Measures are defined in a separate file and linked to this risk by ID. Use this section to show the link explicitly here.
-
-##  Assessment (optional)
-
-Provide a concise evaluation of the risk in terms of severity, likelihood, and persistence.  
-This section is meant to help prioritize risks and guide decision-making.
-
-Indicators may be linked to this risk to support a more data-driven assessment.  
-Each linked indicator represents a possible signal or measurement for this risk becoming active.
-
-If a risk has **one indicator**, it is assumed to carry **100% relevance** for triggering this risk.
-
-If multiple indicators are used, weighting is not represented in the core YAML in the reference implementation.
-
-You may also include qualitative remarks on:
-
-- Persistence over time
-- Accumulation with other risks
-- External dependencies or dynamic thresholds
-
-##  Related Risks (optional)
-
-List other risks that are similar, derived from this one, or that may compound its effect.
+No production definition, scope, category, rating or link is validated by the methodology release itself. Apply the [review checklist](review.md) only in the subsequent individual-review phase.

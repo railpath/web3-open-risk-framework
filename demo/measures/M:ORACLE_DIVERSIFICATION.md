@@ -5,7 +5,7 @@ id: M:ORACLE_DIVERSIFICATION
 title: Multi-Source Oracle Diversification
 type: Measure
 version: '1.0'
-lastUpdate: 2026-01-14T00:00:00.000Z
+lastUpdate: '2026-01-14T00:00:00.000Z'
 impactPotential: HIGH
 difficulty: HIGH
 riskReductionScope:
@@ -160,7 +160,7 @@ uptime: "> 99.9%"
 ## Related Risks
 
 - **R:ORACLE_MANIPULATION** - Primary risk this measure mitigates
-- **R:FLASH_LOAN_ATTACKS** - Diversification prevents flash loan price attacks
+- **FLASH LOAN ATTACKS (unmodelled demo concept)** - Diversification prevents flash loan price attacks
 - **R:LIQUIDITY_CRISIS** - Accurate pricing prevents false liquidations
 
 ## Related Indicators

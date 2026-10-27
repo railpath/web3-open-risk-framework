@@ -3,8 +3,8 @@
 ```yaml
 id: I:VOTING_CONCENTRATION
 title: Voting Concentration
-version: "1.0"
-lastUpdate: 2026-01-14T00:00:00.000Z
+version: '1.0'
+lastUpdate: '2026-01-14T00:00:00.000Z'
 preconditions: []
 methodology: []
 limitations: []
@@ -98,5 +98,5 @@ This indicator is particularly useful for:
 ## Related Risks
 
 - **R:GOVERNANCE_ATTACK** - Primary risk this indicator measures
-- **R:FLASH_LOAN_ATTACKS** - Flash loans can temporarily concentrate voting
+- **FLASH LOAN ATTACKS (unmodelled demo concept)** - Flash loans can temporarily concentrate voting
 - **R:REGULATORY_CHANGE** - Centralized governance attracts regulatory scrutiny

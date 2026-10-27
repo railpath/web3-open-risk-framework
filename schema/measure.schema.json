@@ -2,7 +2,13 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Web3 Risk Mitigation Measure",
   "type": "object",
-  "required": ["id", "title", "type", "version", "lastUpdate"],
+  "required": [
+    "id",
+    "title",
+    "type",
+    "version",
+    "lastUpdate"
+  ],
   "properties": {
     "id": {
       "type": "string",
@@ -18,8 +24,13 @@
     },
     "version": {
       "oneOf": [
-        { "type": "string", "minLength": 1 },
-        { "type": "number" }
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "number"
+        }
       ]
     },
     "lastUpdate": {
@@ -34,19 +45,37 @@
     },
     "impactPotential": {
       "type": "string",
-      "enum": ["LOW", "MEDIUM", "HIGH"]
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ]
     },
     "difficulty": {
       "type": "string",
-      "enum": ["LOW", "MEDIUM", "HIGH"]
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ]
     },
     "riskReductionScope": {
       "type": "object",
-      "required": ["severity", "likelihood", "persistence"],
+      "required": [
+        "severity",
+        "likelihood",
+        "persistence"
+      ],
       "properties": {
-        "severity": { "type": "boolean" },
-        "likelihood": { "type": "boolean" },
-        "persistence": { "type": "boolean" }
+        "severity": {
+          "type": "boolean"
+        },
+        "likelihood": {
+          "type": "boolean"
+        },
+        "persistence": {
+          "type": "boolean"
+        }
       },
       "additionalProperties": false
     },
@@ -58,11 +87,20 @@
     },
     "cost": {
       "type": "string",
-      "enum": ["LOW", "MEDIUM", "HIGH"]
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ]
     },
     "timeToImplement": {
       "type": "string",
-      "enum": ["IMMEDIATE", "SHORT_TERM", "MEDIUM_TERM", "LONG_TERM"]
+      "enum": [
+        "IMMEDIATE",
+        "SHORT_TERM",
+        "MEDIUM_TERM",
+        "LONG_TERM"
+      ]
     },
     "relatedRisks": {
       "type": "array",
@@ -81,10 +119,24 @@
       "type": "array",
       "items": {
         "type": "string",
-        "enum": ["fidleg", "euMiFID", "usSec", "ukFCA", "sgMAS"]
+        "enum": [
+          "fidleg",
+          "euMiFID",
+          "usSec",
+          "ukFCA",
+          "sgMAS"
+        ]
       },
       "description": "List of active regulatory extensions for this measure",
       "uniqueItems": true
+    },
+    "reviewStatus": {
+      "type": "string",
+      "const": "UNREVIEWED",
+      "description": "Generic catalogue metadata is not a subject-specific assessment. Use the contextual-assessment profile for assessed objects."
+    },
+    "reviewNote": {
+      "type": "string"
     }
   },
   "additionalProperties": true

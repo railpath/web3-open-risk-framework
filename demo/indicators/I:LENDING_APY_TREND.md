@@ -3,8 +3,8 @@
 ```yaml
 id: I:LENDING_APY_TREND
 title: Lending APY Trend
-version: "1.0"
-lastUpdate: 2025-01-27T00:00:00.000Z
+version: '1.0'
+lastUpdate: '2025-01-27T00:00:00.000Z'
 preconditions: []
 methodology: []
 limitations: []

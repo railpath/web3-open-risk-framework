@@ -17,7 +17,7 @@ const moduleRoot = path.resolve(__dirname, '..', '..');
 
 // Main validation function
 function main(): void {
-  const catalogueDir = path.join(moduleRoot, 'catalogue');
+  const catalogueDir = path.join(moduleRoot, 'demo');
 
   const result = validateAllReferences(
     catalogueDir,

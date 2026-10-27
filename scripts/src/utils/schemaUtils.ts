@@ -4,6 +4,7 @@ import { ValidationResult } from '../types/types.js';
 import addFormats from 'ajv-formats';
 import fs from 'fs';
 import path from 'path';
+import { validateMethodologyRecord } from '../../../dist/methodology.js';
 
 /**
  * Same as packages/risk-catalogue/scripts/validate-markdown.mjs: risk.schema.json uses
@@ -60,17 +61,27 @@ export function getSchemaPath(
 /**
  * Create combined schema for FIDLEG files
  */
-export function createCombinedSchema(baseSchema: any, fidlegSchema: any): any {
-    const combinedSchema = {
+export function createCombinedSchema(baseSchema: Record<string, unknown>, fidlegSchema: Record<string, unknown>): Record<string, unknown> {
+    const fragments = (Array.isArray(fidlegSchema.allOf) ? fidlegSchema.allOf : []) as Record<string, unknown>[];
+    const extension = fragments.filter(fragment => !fragment.$ref);
+    return {
         ...baseSchema,
-        ...fidlegSchema,
-        allOf: [
-            baseSchema,
-            fidlegSchema
-        ]
+        properties: Object.assign({}, baseSchema.properties, fidlegSchema.properties, ...extension.map(fragment => fragment.properties)),
+        required: [...new Set([...(baseSchema.required as string[] ?? []), ...(fidlegSchema.required as string[] ?? []), ...extension.flatMap(fragment => fragment.required as string[] ?? [])])],
+        additionalProperties: extension.some(fragment => fragment.additionalProperties === false) ? false : baseSchema.additionalProperties ?? true,
     };
-    delete combinedSchema.allOf; // Remove the allOf to avoid circular reference
-    return combinedSchema;
+}
+
+function inlineLocalReferences(node: unknown, file: string): unknown {
+    if (Array.isArray(node)) return node.map(value => inlineLocalReferences(value, file));
+    if (!node || typeof node !== 'object') return node;
+    const object = node as Record<string, unknown>;
+    if (typeof object.$ref === 'string' && !object.$ref.startsWith('#')) {
+        if (object.$ref.includes('://')) throw new Error('Only local schema references are supported');
+        const target = path.resolve(path.dirname(file), object.$ref);
+        return inlineLocalReferences(loadSchema(target), target);
+    }
+    return Object.fromEntries(Object.entries(object).filter(([key]) => key !== '$schema' && key !== '$id').map(([key, value]) => [key, inlineLocalReferences(value, file)]));
 }
 
 /**
@@ -86,7 +97,7 @@ export function compileSchema(
     const schema = loadSchema(actualSchemaPath);
 
     // For FIDLEG schemas, we need to resolve the $ref paths manually
-    if (actualSchemaPath.includes('fidleg')) {
+    if (actualSchemaPath.endsWith('-fidleg.schema.json')) {
         const baseSchemaPath = path.resolve(
             scriptDir,
             '..',
@@ -96,7 +107,7 @@ export function compileSchema(
         );
         const baseSchema = loadSchema(baseSchemaPath);
         const combinedSchema = createCombinedSchema(baseSchema, schema);
-        return ajv.compile(combinedSchema);
+        return ajv.compile(inlineLocalReferences(combinedSchema, actualSchemaPath));
     }
 
     return ajv.compile(schema);
@@ -111,6 +122,14 @@ export function validateAgainstSchema(
     filePath: string,
     scriptDir: string
 ): ValidationResult {
+    if (data.profile !== undefined) {
+        const result = validateMethodologyRecord(data);
+        return result.valid ? { valid: true } : { valid: false, error: result.errors.join('\n') };
+    }
+    if (data.profileStatus === 'UNREVIEWED_LEGACY') {
+        if (data.regulatoryExtensions || data.fidleg || data.extensions?.includes('fidleg')) return { valid: false, error: 'Legacy regulatory profiles must be inactive and have no active regulatory metadata' };
+        filePath = filePath.replace('.FIDLEG.md', '.md');
+    }
     const actualSchemaPath = getSchemaPath(schemaPath, filePath, scriptDir);
     let metaForAjv: Record<string, unknown> = loadSchema(actualSchemaPath);
     // risk-fidleg.schema.json declares Draft-07 in $schema but references risk (2020-12)

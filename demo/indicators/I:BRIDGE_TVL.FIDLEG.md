@@ -3,21 +3,17 @@
 ```yaml
 id: I:BRIDGE_TVL.FIDLEG
 title: Bridge Total Value Locked
-version: "1.0"
-lastUpdate: 2026-01-14T00:00:00.000Z
+version: '1.0'
+lastUpdate: '2026-01-14T00:00:00.000Z'
 preconditions: []
 methodology: []
 limitations: []
-extensions:
-  - fidleg
-regulatoryExtensions:
-  fidleg:
-    indicator_type: null
-    articles: []
-    thresholds: {}
-    monitoring_frequency: null
-    alert_threshold: null
-    action_threshold: null
+extensions: []
+profileStatus: UNREVIEWED_LEGACY
+profileNote: >-
+  Historical regulatory example, inactive. Original unverified metadata is retained in
+  legacy-regulatory-profile-register.json; the FIDLEG ID suffix is a historical identifier, not an
+  active compliance profile.
 ```
 
 ## Description
@@ -184,3 +180,8 @@ async function monitorBridgeTVL() {
 - Weekly trend analysis
 - Monthly risk assessment
 - Quarterly FINMA submission
+
+
+## Regulatory Profile Status
+
+This is an inactive historical example. Regulatory claims, compliance status and deadlines have not been independently verified. Do not use this document as an operational legal/compliance rule. Original metadata is preserved in the demo legacy regulatory profile register.

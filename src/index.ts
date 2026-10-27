@@ -2,14 +2,18 @@
  * Risk Catalogue Parser - Main Exports
  */
 
-export { parseRisk } from './risk-parser'
-export { listAllRisks } from './risk-parser'
-export { findRisksByCategory } from './risk-parser'
-export { searchRisks } from './risk-parser'
-export { loadAllRisksIntoCache } from './risk-parser'
-export { getRiskFromCache } from './risk-parser'
-export { getAllCachedRisks } from './risk-parser'
-export { getRisksByCategoryFromCache } from './risk-parser'
-export { searchCachedRisks } from './risk-parser'
-export { clearRiskCache } from './risk-parser'
+export { parseRisk } from './parser'
+export { listAllRisks } from './parser'
+export { findRisksByCategory } from './parser'
+export { searchRisks } from './parser'
+export { loadAllRisksIntoCache } from './parser'
+export { getRiskFromCache } from './parser'
+export { getAllCachedRisks } from './parser'
+export { getRisksByCategoryFromCache } from './parser'
+export { searchCachedRisks } from './parser'
+export { clearRiskCache } from './parser'
 export type { Risk, RiskParserOptions, RiskListItem } from './types'
+
+export { methodologySemanticErrors } from './methodology-semantics'
+export { validateMethodologyRecord } from './methodology'
+export { validateMethodologyRegistry } from './methodology-registry'

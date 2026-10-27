@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "scope": "Demo only; not production catalogue",
+  "correctedTypos": {
+    "I:REGULATORY_CLARTY_SCORE": "I:REGULATORY_CLARITY_SCORE"
+  },
+  "entries": [
+    {
+      "file": "indicators/I:AUDIT_STATUS.md",
+      "reference": "R:FLASH_LOAN_ATTACKS",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "indicators/I:BID_ASK_SPREAD.md",
+      "reference": "R:MARKET_MANIPULATION",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "indicators/I:BID_ASK_SPREAD.md",
+      "reference": "R:SLIPPAGE",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "indicators/I:MARKET_DEPTH.md",
+      "reference": "R:MARKET_MANIPULATION",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "indicators/I:MARKET_DEPTH.md",
+      "reference": "R:SLIPPAGE",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "indicators/I:ORACLE_PRICE_DEVIATION.md",
+      "reference": "R:FLASH_LOAN_ATTACKS",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "indicators/I:ORACLE_PRICE_DEVIATION.md",
+      "reference": "R:MEV_EXPLOITATION",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "indicators/I:ORACLE_SOURCE_COUNT.md",
+      "reference": "R:DEPENDENCY",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "indicators/I:VOTING_CONCENTRATION.md",
+      "reference": "R:FLASH_LOAN_ATTACKS",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "measures/M:CODE_AUDIT.md",
+      "reference": "R:FLASH_LOAN_ATTACKS",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "measures/M:COMPLIANCE_MONITORING.md",
+      "reference": "I:ENFORCEMENT_ACTIVITY",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "measures/M:GOVERNANCE_SAFEGUARDS.md",
+      "reference": "R:FLASH_LOAN_ATTACKS",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "measures/M:GOVERNANCE_SAFEGUARDS.md",
+      "reference": "I:PROPOSAL_VELOCITY",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "measures/M:LIQUIDITY_BUFFERS.md",
+      "reference": "R:BANK_RUN",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "measures/M:LIQUIDITY_BUFFERS.md",
+      "reference": "I:WITHDRAWAL_QUEUE_LENGTH",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "measures/M:ORACLE_DIVERSIFICATION.md",
+      "reference": "R:FLASH_LOAN_ATTACKS",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:BRIDGE_EXPLOIT.FIDLEG.md",
+      "reference": "M:TVL_LIMITS.FIDLEG",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:GOVERNANCE_ATTACK.md",
+      "reference": "I:PROPOSAL_VELOCITY",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:GOVERNANCE_ATTACK.md",
+      "reference": "I:VOTER_PARTICIPATION",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:GOVERNANCE_ATTACK.md",
+      "reference": "M:TIME_LOCKS",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:GOVERNANCE_ATTACK.md",
+      "reference": "M:MULTI_SIG_CONTROL",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:GOVERNANCE_ATTACK.md",
+      "reference": "I:WHALE_DOMINANCE",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:GOVERNANCE_ATTACK.md",
+      "reference": "M:QUADRATIC_VOTING",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:GOVERNANCE_ATTACK.md",
+      "reference": "M:VETO_POWER",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:GOVERNANCE_ATTACK.md",
+      "reference": "R:FLASH_LOAN_ATTACKS",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:LIQUIDITY_CRISIS.md",
+      "reference": "I:WITHDRAWAL_QUEUE_LENGTH",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:LIQUIDITY_CRISIS.md",
+      "reference": "M:WITHDRAWAL_LIMITS",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:LIQUIDITY_CRISIS.md",
+      "reference": "M:DIVERSIFIED_LIQUIDITY_SOURCES",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:LIQUIDITY_CRISIS.md",
+      "reference": "I:LIQUIDITY_CONCENTRATION",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:LIQUIDITY_CRISIS.md",
+      "reference": "M:DYNAMIC_INTEREST_RATES",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:LIQUIDITY_CRISIS.md",
+      "reference": "M:CIRCUIT_BREAKERS",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:ORACLE_MANIPULATION.md",
+      "reference": "I:ORACLE_UPDATE_FREQUENCY",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:ORACLE_MANIPULATION.md",
+      "reference": "M:PRICE_BOUNDS",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:ORACLE_MANIPULATION.md",
+      "reference": "M:TIME_WEIGHTED_AVERAGE",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:ORACLE_MANIPULATION.md",
+      "reference": "I:ORACLE_RESPONSE_TIME",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:ORACLE_MANIPULATION.md",
+      "reference": "M:CIRCUIT_BREAKERS",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:ORACLE_MANIPULATION.md",
+      "reference": "M:ORACLE_MONITORING",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:ORACLE_MANIPULATION.md",
+      "reference": "R:FLASH_LOAN_ATTACKS",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:ORACLE_MANIPULATION.md",
+      "reference": "R:MEV_EXPLOITATION",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:REGULATORY_CHANGE.md",
+      "reference": "I:JURISDICTIONAL_EXPOSURE",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:REGULATORY_CHANGE.md",
+      "reference": "M:LEGAL_STRUCTURE",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:REGULATORY_CHANGE.md",
+      "reference": "M:GEOGRAPHIC_DIVERSIFICATION",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:REGULATORY_CHANGE.md",
+      "reference": "I:COMPLIANCE_GAP",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:REGULATORY_CHANGE.md",
+      "reference": "I:ENFORCEMENT_ACTIVITY",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:REGULATORY_CHANGE.md",
+      "reference": "M:REGULATORY_ENGAGEMENT",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:REGULATORY_CHANGE.md",
+      "reference": "M:COMPLIANCE_BUFFER",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:REGULATORY_CHANGE.md",
+      "reference": "R:COUNTERPARTY_RISK",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:SMART_CONTRACT_VULNERABILITY.md",
+      "reference": "M:FORMAL_VERIFICATION",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:SMART_CONTRACT_VULNERABILITY.md",
+      "reference": "I:BUG_BOUNTY_ACTIVE",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:SMART_CONTRACT_VULNERABILITY.md",
+      "reference": "I:TIME_UNDER_AUDIT",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:SMART_CONTRACT_VULNERABILITY.md",
+      "reference": "M:BUG_BOUNTY",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:SMART_CONTRACT_VULNERABILITY.md",
+      "reference": "M:GRADUAL_ROLLOUT",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:SMART_CONTRACT_VULNERABILITY.md",
+      "reference": "M:EMERGENCY_PAUSE",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    },
+    {
+      "file": "risks/R:SMART_CONTRACT_VULNERABILITY.md",
+      "reference": "R:FLASH_LOAN_ATTACKS",
+      "disposition": "Not defined in the self-contained demo. Narrative concept retained; unresolved active metadata link removed."
+    }
+  ]
+}

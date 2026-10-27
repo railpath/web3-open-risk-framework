@@ -33,7 +33,8 @@ export function loadAllRisksIntoCache(): { success: boolean; errors: string[] } 
     }
   }
 
-  cacheLoaded = true;
+  cacheLoaded = errors.length === 0;
+  if (!cacheLoaded) riskCache = {};
   return { success: errors.length === 0, errors };
 }
 
@@ -44,8 +45,7 @@ export function getRiskFromCache(id: string): Risk | null {
   if (!cacheLoaded) {
     const result = loadAllRisksIntoCache();
     if (!result.success) {
-      console.error('Cache loading failed:', result.errors);
-      return null;
+      throw new Error(result.errors.join('; '));
     }
   }
 
@@ -62,7 +62,8 @@ export function getRiskFromCache(id: string): Risk | null {
  */
 export function getAllCachedRisks(): Risk[] {
   if (!cacheLoaded) {
-    loadAllRisksIntoCache();
+    const result = loadAllRisksIntoCache();
+    if (!result.success) throw new Error(result.errors.join('; '));
   }
   return Object.values(riskCache);
 }
@@ -72,7 +73,8 @@ export function getAllCachedRisks(): Risk[] {
  */
 export function getRisksByCategoryFromCache(category: string): Risk[] {
   if (!cacheLoaded) {
-    loadAllRisksIntoCache();
+    const result = loadAllRisksIntoCache();
+    if (!result.success) throw new Error(result.errors.join('; '));
   }
 
   return Object.values(riskCache).filter((risk) => risk.metadata.category === category);
@@ -83,7 +85,8 @@ export function getRisksByCategoryFromCache(category: string): Risk[] {
  */
 export function searchCachedRisks(query: string): Risk[] {
   if (!cacheLoaded) {
-    loadAllRisksIntoCache();
+    const result = loadAllRisksIntoCache();
+    if (!result.success) throw new Error(result.errors.join('; '));
   }
 
   const lowerQuery = query.toLowerCase();

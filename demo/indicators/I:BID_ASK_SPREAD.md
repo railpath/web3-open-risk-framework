@@ -3,8 +3,8 @@
 ```yaml
 id: I:BID_ASK_SPREAD
 title: Bid-Ask Spread
-version: "1.0"
-lastUpdate: 2026-01-14T00:00:00.000Z
+version: '1.0'
+lastUpdate: '2026-01-14T00:00:00.000Z'
 preconditions: []
 methodology: []
 limitations: []
@@ -98,6 +98,6 @@ This indicator is particularly useful for:
 ## Related Risks
 
 - **R:LIQUIDITY_CRISIS** - Primary risk this indicator measures
-- **R:MARKET_MANIPULATION** - Wide spreads enable manipulation
+- **MARKET MANIPULATION (unmodelled demo concept)** - Wide spreads enable manipulation
 - **R:ORACLE_MANIPULATION** - Spread manipulation affects oracle prices
-- **R:SLIPPAGE** - Wide spreads correlate with high slippage
+- **SLIPPAGE (unmodelled demo concept)** - Wide spreads correlate with high slippage

@@ -3,21 +3,17 @@
 ```yaml
 id: I:MEV_DETECTION.FIDLEG
 title: MEV Arbitrage Detection (Protocol Assessment)
-version: "1.0"
-lastUpdate: 2024-01-15T00:00:00.000Z
+version: '1.0'
+lastUpdate: '2024-01-15T00:00:00.000Z'
 preconditions: []
 methodology: []
 limitations: []
-extensions:
-  - fidleg
-regulatoryExtensions:
-  fidleg:
-    indicator_type: null
-    articles: []
-    thresholds: {}
-    monitoring_frequency: null
-    alert_threshold: null
-    action_threshold: null
+extensions: []
+profileStatus: UNREVIEWED_LEGACY
+profileNote: >-
+  Historical regulatory example, inactive. Original unverified metadata is retained in
+  legacy-regulatory-profile-register.json; the FIDLEG ID suffix is a historical identifier, not an
+  active compliance profile.
 ```
 
 ## Description
@@ -96,3 +92,7 @@ This indicator supports Swiss banks in evaluating DeFi protocols for customer ac
 - Requires real-time blockchain data access
 - Should integrate with protocol-specific MEV detection tools
 - Consider protocol's MEV protection mechanisms in assessment
+
+## Regulatory Profile Status
+
+This is an inactive historical example. Regulatory claims, compliance status and deadlines have not been independently verified. Do not use this document as an operational legal/compliance rule. Original metadata is preserved in the demo legacy regulatory profile register.

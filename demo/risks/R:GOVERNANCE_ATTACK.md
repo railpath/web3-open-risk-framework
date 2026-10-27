@@ -18,12 +18,8 @@ objectives:
     goal: PREVENT
 indicators:
   - I:VOTING_CONCENTRATION
-  - I:PROPOSAL_VELOCITY
-  - I:VOTER_PARTICIPATION
 measures:
   - M:GOVERNANCE_SAFEGUARDS
-  - M:TIME_LOCKS
-  - M:MULTI_SIG_CONTROL
 severity: HIGH
 probability: MEDIUM
 impact: CATASTROPHIC
@@ -74,22 +70,22 @@ Time-locks, multi-signature requirements, and voting thresholds are critical saf
 Indicators for governance attack risk:
 
 - **I:VOTING_CONCENTRATION**: Gini coefficient of token distribution
-- **I:PROPOSAL_VELOCITY**: Rate of governance proposals
-- **I:VOTER_PARTICIPATION**: Percentage of tokens participating in votes
-- **I:WHALE_DOMINANCE**: Percentage controlled by top holders
+- **PROPOSAL VELOCITY (unmodelled demo concept)**: Rate of governance proposals
+- **VOTER PARTICIPATION (unmodelled demo concept)**: Percentage of tokens participating in votes
+- **WHALE DOMINANCE (unmodelled demo concept)**: Percentage controlled by top holders
 
 ## Measures
 
 Potential mitigation strategies:
 
 - **M:GOVERNANCE_SAFEGUARDS**: Time-locks and voting thresholds
-- **M:TIME_LOCKS**: Mandatory delay before proposal execution
-- **M:MULTI_SIG_CONTROL**: Multi-party approval for critical actions
-- **M:QUADRATIC_VOTING**: Reduce whale influence through voting curves
-- **M:VETO_POWER**: Emergency abort mechanisms for malicious proposals
+- **TIME LOCKS (unmodelled demo concept)**: Mandatory delay before proposal execution
+- **MULTI SIG CONTROL (unmodelled demo concept)**: Multi-party approval for critical actions
+- **QUADRATIC VOTING (unmodelled demo concept)**: Reduce whale influence through voting curves
+- **VETO POWER (unmodelled demo concept)**: Emergency abort mechanisms for malicious proposals
 
 ## Related Risks
 
-- **R:FLASH_LOAN_ATTACKS**: Flash loans can boost temporary voting power
+- **FLASH LOAN ATTACKS (unmodelled demo concept)**: Flash loans can boost temporary voting power
 - **R:SMART_CONTRACT_VULNERABILITY**: Governance contract exploits
 - **R:REGULATORY_CHANGE**: Regulatory pressure on governance decisions

@@ -3,8 +3,8 @@
 ```yaml
 id: I:ORACLE_PRICE_DEVIATION
 title: Oracle Price Deviation
-version: "1.0"
-lastUpdate: 2026-01-14T00:00:00.000Z
+version: '1.0'
+lastUpdate: '2026-01-14T00:00:00.000Z'
 preconditions: []
 methodology: []
 limitations: []
@@ -102,6 +102,6 @@ This indicator is particularly useful for:
 ## Related Risks
 
 - **R:ORACLE_MANIPULATION** - Primary risk this indicator measures
-- **R:FLASH_LOAN_ATTACKS** - Flash loans can manipulate oracle prices
+- **FLASH LOAN ATTACKS (unmodelled demo concept)** - Flash loans can manipulate oracle prices
 - **R:LIQUIDITY_CRISIS** - Price deviation can trigger cascading liquidations
-- **R:MEV_EXPLOITATION** - MEV bots exploit oracle update timing
+- **MEV EXPLOITATION (unmodelled demo concept)** - MEV bots exploit oracle update timing

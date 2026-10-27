@@ -1,112 +1,27 @@
-#  Risk Assessment Guide
+# Contextual assessment v1
 
-This document defines how to perform consistent, transparent, and meaningful **risk assessments** within the Web3 Open Risk Framework.
+Use [methodology](methodology.md) and the versioned `ASSESSMENT` contract in `../schema/methodology-v1/assessment.schema.json`. Old `assessment.schema.json` and `contextual-assessment.schema.json` remain legacy profiles. New methodology records must explicitly declare `profile: risk-methodology/v1`, kind, ID and revision. No probability/impact/persistence conversion is defined.
 
-The goal is to provide a structured methodology that supports both **qualitative interpretation** and **quantitative evaluation**, depending on the risk type.
+## Context and applicability
 
-##  Purpose
+Identify protocol deployment, cryptocurrency network or token contract/version; describe the affected party, exposure basis, event, operating state, purpose and horizon. Set as-of, review and validity dates. NOT_APPLICABLE and UNDETERMINED require reasons and prohibit ratings. They do not mean LOW.
 
-The assessment process helps answer:
+## Dimensions
 
-- How severe is the risk if it materializes?
-- How likely is it to occur?
-- How persistent or dynamic is the risk over time?
-- Are there any early warning indicators?
+Likelihood is occurrence of the defined event within the stated horizon and assumptions. Categories are UNLIKELY, POSSIBLE, LIKELY and CERTAIN. CERTAIN requires established occurrence under the stated conditions, not merely high concern. Mark an occurring event as OCCURRING rather than implying a prediction.
 
-Assessments are critical for:
+Severity is the seriousness of consequences conditional on the event. Assess each objective against its explicit baseline/exposure denominator using LOW, MEDIUM, HIGH or CRITICAL and a named approved [rubric](rubrics.md). It is not overall risk. Do not collapse unrelated objectives into an unexplained maximum/average.
 
-- Prioritization in dashboards or reports  
-- Triggering mitigations or alerts  
-- Communicating urgency and confidence  
+Each dimension is ASSESSED with rating, rubric revision, rule ID, evidence IDs and rationale, or INSUFFICIENT_EVIDENCE/NOT_ASSESSED with a reason and no rating. Partial assessment is valid. A rubric that does not fit the exposure cannot justify a category.
 
-##  Assessment Parameters
+Duration/recovery is descriptive: disruption, recovery conditions and reversibility. Event recurrence, consequence duration and investor exposure duration are distinct. Legacy persistence is not automatically translated.
 
-Each risk is evaluated across three key dimensions:
+## Evidence, treatments and review
 
-| Dimension       | Description                                                                                                                             |
-|-----------------|-----------------------------------------------------------------------------------------------------------------------------------------|
-| **Severity**    | How serious are the consequences if the risk materializes? Consider the impact on value, access, trust, regulation, or solvency.        |
-| **Likelihood**  | How probable is it that the risk occurs under current or foreseeable conditions?                                                        |
-| **Persistence** | Is the risk temporary, recurring, or continuously present? Also captures if the risk is embedded structurally.                          |
+Follow [evidence](evidence.md). Confidence concerns quality/coverage/agreement/model dependence and is not event probability. Assumption-only assessments cannot be presented as evidence-backed comparisons.
 
-Use either a 3- or 5-point scale depending on the complexity of your scoring model.
+Declare CURRENT, PROPOSED or RESIDUAL treatment basis and included control revisions. Current credited effects require verification; proposed effects remain assumptions. A residual result references a different assessment revision as its baseline and explains comparability. It cannot cite itself as its own baseline or use a baseline with a later as-of cutoff. A draft/unreviewed baseline is not eligible; a previously approved archived baseline may still be used for historical comparison when its context aligns. Compare deployment identity, event revision, objective/rubric, exposure basis/affected party, purpose and horizon explicitly. Reassess with the same event/horizon/rubric rather than subtracting ordinal grades. See [measure](measure.md).
 
-Example (3-point scale):
+Lifecycle is DRAFT, IN_REVIEW, CHANGES_REQUIRED, APPROVED, STALE or SUPERSEDED. Approval needs a reviewer distinct from the assessor, review rationale and time. Re-evaluate when review/validity dates expire, deployment changes, incidents occur or assumptions fail. Historical revisions remain immutable and reproducible.
 
-| Level | Severity   | Likelihood | Persistence |
-|-------|------------|------------|-------------|
-| 1     | Negligible | Rare       | Temporary   |
-| 2     | Moderate   | Possible   | Recurring   |
-| 3     | Critical   | Likely     | Persistent  |
-
-##  Accepted Values
-
-Each field in a risk assessment uses a predefined set of values (enums) to ensure consistency across dashboards, reports, and automated systems. These values are **not defined globally**, but directly in the documents that introduce and explain them in context.
-
-For reference:
-
-- **Severity**, **Likelihood**, **Persistence**, and **Risk Status** are defined in this file under *Assessment Parameters* and the corresponding explanation tables.
-
-- **Impact Potential**, **Risk Reduction Scope**, and **Difficulty** are defined in [`measures.md`](./measures.md), where they describe the effectiveness and feasibility of a mitigation strategy.
-
-Each of these enums should be treated as normative and stable. When updating or interpreting a risk or a measure, always refer to the original definition in the respective file.
-
-##  Indicator Integration
-
-If the risk is **quantitative** or **hybrid**, link relevant indicators:
-
-- Assign **weights** to each linked indicator
-- Use threshold logic (e.g., 7-day moving average crosses critical value)
-- Highlight **deviation from baseline or target**, not just absolute values
-
-##  Qualitative Judgement
-
-For qualitative risks:
-
-- Use a **structured checklist** or comparative case review
-- Reference similar risks with known impact
-- Involve subject matter experts in protocol governance, security, legal, etc.
-
-##  Example Output
-
-Each assessment must reference the corresponding risk ID to maintain traceability and version control.
-
-```yaml
-id: A:DECREASING_YIELD
-title: Assessment for Decreasing Yield Risk
-type: Assessment
-version: 1.0
-date: 2025-05-29
-riskId: R:DECREASING_YIELD
-assessedBy: Community Analyst Team
-severity: MEDIUM
-likelihood: LIKELY
-persistence: PERSISTENT
-indicatorWeights:
-  - id: I:LENDING_APY_TREND
-    weight: 1.0
-    threshold: "-5%"
-    affects:
-      LIKELIHOOD: INCREASE
-      SEVERITY: INCREASE
-    timeframe: "30d"
-    description: "Declining APY trends indicate reduced protocol attractiveness"
-  - id: I:UTILIZATION_RATIO
-    weight: 0.6
-    threshold: "85%"
-    affects:
-      LIKELIHOOD: INCREASE
-      PERSISTENCE: INCREASE
-    timeframe: "24h"
-    description: "High utilization can lead to liquidity constraints and yield pressure"
-notes: >
-  Yield erosion is already observable in Compound USDT position with 94% utilization.
-  However, user migration is still low, indicating early-stage manifestation. 
-  Risk is structural and recurring, requiring active rebalancing.
-```
-
-##  Usage Tips
-
-- Document **why** a score was chosen, not just the score
-- Review assessments **periodically** or when indicators change
-- Always cross-link to **measures** that aim to reduce severity or likelihood
+Structure/semantic parsing does not resolve external evidence or confirm a human review. Core contextual checks additionally resolve rubric/observation/treatment revisions and reject ineligible observations; see the host architecture guide.

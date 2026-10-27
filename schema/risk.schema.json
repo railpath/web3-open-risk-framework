@@ -2,7 +2,17 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Web3 Risk Entry",
   "type": "object",
-  "required": ["id", "title", "category", "scopes", "owners", "severity", "probability", "impact", "objectives"],
+  "required": [
+    "id",
+    "title",
+    "category",
+    "scopes",
+    "owners",
+    "severity",
+    "probability",
+    "impact",
+    "objectives"
+  ],
   "properties": {
     "id": {
       "type": "string",
@@ -28,7 +38,11 @@
     },
     "type": {
       "type": "string",
-      "enum": ["QUALITATIVE", "QUANTITATIVE", "HYBRID"]
+      "enum": [
+        "QUALITATIVE",
+        "QUANTITATIVE",
+        "HYBRID"
+      ]
     },
     "scopes": {
       "type": "array",
@@ -44,15 +58,37 @@
         ]
       },
       "minItems": 1,
-      "description": "Scope(s) of action for this risk (see docs/scopes.md)"
+      "description": "Scope(s) of action for this risk (see docs/scopes.md)",
+      "uniqueItems": true
     },
     "owners": {
       "type": "array",
       "items": {
-        "type": "string"
+        "type": "string",
+        "enum": [
+          "INVESTOR",
+          "OPERATOR",
+          "TEAM",
+          "BASE",
+          "PROVIDER",
+          "PARTICIPANT",
+          "REVIEWER",
+          "FUND_MANAGER",
+          "BORROWER",
+          "LIQUIDATOR",
+          "VALIDATOR",
+          "MINER",
+          "PROTOCOL_OPERATOR",
+          "COMPLIANCE_OFFICER",
+          "FINANCIAL_ADVISOR",
+          "COMMUNITY",
+          "TRADING_TEAM",
+          "DEVELOPER"
+        ]
       },
       "minItems": 1,
-      "description": "Risk owner(s)"
+      "description": "Risk owner(s)",
+      "uniqueItems": true
     },
     "severity": {
       "type": "string",
@@ -92,7 +128,23 @@
         "type": "object",
         "properties": {
           "type": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "VALUE",
+              "TRUST",
+              "LIQUIDITY",
+              "SECURITY",
+              "COMPLIANCE",
+              "YIELD",
+              "COST",
+              "ACCESS",
+              "STABILITY",
+              "LOSS",
+              "TRANSPARENCY",
+              "ACCURACY",
+              "PERFORMANCE",
+              "LEGAL_STATUS"
+            ]
           },
           "direction": {
             "type": "string"
@@ -101,7 +153,11 @@
             "type": "string"
           }
         },
-        "required": ["type", "direction", "goal"]
+        "required": [
+          "type",
+          "direction",
+          "goal"
+        ]
       }
     },
     "measures": {
@@ -109,7 +165,8 @@
       "items": {
         "type": "string",
         "pattern": "^M:[A-Z_]+(?:\\.FIDLEG)?$"
-      }
+      },
+      "uniqueItems": true
     },
     "description": {
       "type": "string",
@@ -131,10 +188,51 @@
       "type": "array",
       "items": {
         "type": "string",
-        "enum": ["fidleg", "euMiFID", "usSec", "ukFCA", "sgMAS"]
+        "enum": [
+          "fidleg",
+          "euMiFID",
+          "usSec",
+          "ukFCA",
+          "sgMAS"
+        ]
       },
       "description": "List of active regulatory extensions for this risk",
       "uniqueItems": true
+    },
+    "indicators": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^I:[A-Z0-9_.]+$"
+      }
+    },
+    "ratingReviewStatus": {
+      "type": "string",
+      "const": "UNREVIEWED",
+      "description": "Generic catalogue metadata is not a subject-specific assessment. Use the contextual-assessment profile for assessed objects."
+    },
+    "ratingReviewNote": {
+      "type": "string",
+      "minLength": 1
+    },
+    "secondaryCategories": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "FINANCIAL",
+          "DEPENDENCY",
+          "TECHNICAL",
+          "APPLICATION",
+          "ORGANIZATIONAL",
+          "CONTRACT",
+          "HUMAN_ERROR",
+          "COMPLIANCE"
+        ],
+        "description": "Risk category - see docs/categories.md for definitions"
+      }
     }
   },
   "additionalProperties": true

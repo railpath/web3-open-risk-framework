@@ -3,8 +3,8 @@
 ```yaml
 id: I:ORACLE_SOURCE_COUNT
 title: Oracle Source Count
-version: "1.0"
-lastUpdate: 2026-01-14T00:00:00.000Z
+version: '1.0'
+lastUpdate: '2026-01-14T00:00:00.000Z'
 preconditions: []
 methodology: []
 limitations: []
@@ -98,4 +98,4 @@ This indicator is particularly useful for:
 
 - **R:ORACLE_MANIPULATION** - Primary risk this indicator measures
 - **R:SMART_CONTRACT_VULNERABILITY** - Oracle integration risks
-- **R:DEPENDENCY** - Over-reliance on oracle infrastructure
+- **DEPENDENCY (unmodelled demo concept)** - Over-reliance on oracle infrastructure

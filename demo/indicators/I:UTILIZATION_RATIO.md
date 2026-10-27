@@ -3,8 +3,8 @@
 ```yaml
 id: I:UTILIZATION_RATIO
 title: Utilization Ratio
-version: "1.0"
-lastUpdate: 2025-05-28T00:00:00.000Z
+version: '1.0'
+lastUpdate: '2025-05-28T00:00:00.000Z'
 preconditions: []
 methodology: []
 limitations: []

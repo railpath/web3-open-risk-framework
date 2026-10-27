@@ -3,8 +3,8 @@
 ```yaml
 id: I:AUDIT_STATUS
 title: Audit Status
-version: "1.0"
-lastUpdate: 2026-01-14T00:00:00.000Z
+version: '1.0'
+lastUpdate: '2026-01-14T00:00:00.000Z'
 preconditions: []
 methodology: []
 limitations: []
@@ -105,4 +105,4 @@ This indicator is particularly useful for:
 
 - **R:SMART_CONTRACT_VULNERABILITY** - Primary risk this indicator measures
 - **R:GOVERNANCE_ATTACK** - Governance contracts need thorough audits
-- **R:FLASH_LOAN_ATTACKS** - Economic logic requires audit scrutiny
+- **FLASH LOAN ATTACKS (unmodelled demo concept)** - Economic logic requires audit scrutiny

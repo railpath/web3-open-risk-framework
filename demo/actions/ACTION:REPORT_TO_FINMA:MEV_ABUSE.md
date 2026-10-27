@@ -1,18 +1,22 @@
 ```yaml
-actionId: "ACTION:REPORT_TO_FINMA:MEV_ABUSE"
-actionType: "REPORT_TO_FINMA"
-relevantArticles: ["FIDLEG_Art142"]
-actionDescription: "Report suspected market abuse through MEV exploitation to FINMA within 24 hours of detection, including detailed transaction analysis and suspicious activity patterns."
-priority: "CRITICAL"
-dueBy: "24_HOURS"
-responsibleRole: ["COMPLIANCE", "LEGAL"]
-requiredDocumentation: [
-  "FINMA market abuse report form",
-  "Transaction analysis report",
-  "Suspicious activity documentation",
-  "Internal investigation findings"
-]
-impactOnClientRelation: "INTERNAL_PROCESSING"
+actionId: ACTION:REPORT_TO_FINMA:MEV_ABUSE
+actionType: REPORT_TO_FINMA
+relevantArticles:
+  - FIDLEG_Art142
+actionDescription: >-
+  Report suspected market abuse through MEV exploitation to FINMA within 24 hours of detection,
+  including detailed transaction analysis and suspicious activity patterns.
+priority: CRITICAL
+dueBy: 24_HOURS
+responsibleRole:
+  - COMPLIANCE
+  - LEGAL
+requiredDocumentation:
+  - FINMA market abuse report form
+  - Transaction analysis report
+  - Suspicious activity documentation
+  - Internal investigation findings
+impactOnClientRelation: INTERNAL_PROCESSING
 ```
 
 # Report MEV Abuse to FINMA

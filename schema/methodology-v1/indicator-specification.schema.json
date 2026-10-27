@@ -1,0 +1,245 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "type": "string",
+      "const": "risk-methodology/v1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "kind": {
+      "type": "string",
+      "const": "INDICATOR_SPECIFICATION"
+    },
+    "indicator": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "specification": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "NUMERIC"
+            },
+            "metric": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "scaling": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "algorithm": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "domain": {
+              "type": "object",
+              "properties": {
+                "minimum": {
+                  "type": "number"
+                },
+                "maximum": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "additionalProperties": false
+            },
+            "orientation": {
+              "type": "string",
+              "enum": [
+                "INCREASING",
+                "DECREASING",
+                "CONTEXT_DEPENDENT"
+              ]
+            },
+            "sourceSelection": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "windowSeconds": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "sampling": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "timezone": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "calendar": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "aggregation": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "freshnessSeconds": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "qualityChecks": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "missingData": {
+              "type": "string",
+              "const": "UNKNOWN"
+            },
+            "outlierPolicy": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "type",
+            "metric",
+            "unit",
+            "scaling",
+            "algorithm",
+            "domain",
+            "orientation",
+            "sourceSelection",
+            "windowSeconds",
+            "sampling",
+            "timezone",
+            "calendar",
+            "aggregation",
+            "freshnessSeconds",
+            "qualityChecks",
+            "missingData",
+            "outlierPolicy"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "QUALITATIVE"
+            },
+            "questions": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "evidenceRequirements": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "codingRules": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "limitations": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "freshnessSeconds": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "type",
+            "questions",
+            "evidenceRequirements",
+            "codingRules",
+            "limitations",
+            "freshnessSeconds"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "profile",
+    "id",
+    "revision",
+    "kind",
+    "indicator",
+    "specification"
+  ],
+  "additionalProperties": false
+}

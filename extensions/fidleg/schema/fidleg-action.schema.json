@@ -6,8 +6,8 @@
   "properties": {
     "actionId": {
       "type": "string",
-      "pattern": "^ACTION:[A-Z_]+:[A-Z_]+$",
-      "description": "Unique identifier for this specific FIDLEG action. Format: ACTION:TYPE:CONTEXT (e.g., 'ACTION:INFORM_CLIENT:MEV_RISK')."
+      "pattern": "^ACTION:[A-Z_]+(?::[A-Z_]+)?$",
+      "description": "Unique identifier for this specific FIDLEG action. Format: ACTION:TYPE:CONTEXT (e.g., 'ACTION:INFORM_CLIENT:MEV_RISK'). Legacy ACTION:TYPE identifiers without a context component remain accepted for compatibility."
     },
     "actionType": {
       "type": "string",
@@ -28,7 +28,10 @@
     },
     "relevantArticles": {
       "type": "array",
-      "items": { "type": "string", "pattern": "^(FIDLEG_Art|GwG_Art)\\d+$" },
+      "items": {
+        "type": "string",
+        "pattern": "^(FIDLEG_Art|GwG_Art)\\d+$"
+      },
       "description": "FIDLEG and/or GwG articles directly mandating or relating to this action. E.g., ['FIDLEG_Art24', 'GwG_Art3']"
     },
     "actionDescription": {
@@ -37,33 +40,64 @@
     },
     "priority": {
       "type": "string",
-      "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW"],
+      "enum": [
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW"
+      ],
       "description": "The urgency level of this action. CRITICAL typically implies immediate execution."
     },
     "dueBy": {
       "type": "string",
-      "enum": ["IMMEDIATELY", "24_HOURS", "48_HOURS", "5_BUSINESS_DAYS", "ASAP_WITH_DOCUMENTATION"],
+      "enum": [
+        "IMMEDIATELY",
+        "24_HOURS",
+        "48_HOURS",
+        "5_BUSINESS_DAYS",
+        "ASAP_WITH_DOCUMENTATION"
+      ],
       "description": "Recommended or legally mandated timeline for completing the action."
     },
     "responsibleRole": {
       "type": "array",
       "items": {
         "type": "string",
-        "enum": ["COMPLIANCE", "FRONT_OFFICE", "RISK_MANAGEMENT", "LEGAL", "PRODUCT_MANAGEMENT"]
+        "enum": [
+          "COMPLIANCE",
+          "FRONT_OFFICE",
+          "RISK_MANAGEMENT",
+          "LEGAL",
+          "PRODUCT_MANAGEMENT"
+        ]
       },
       "description": "Internal role(s) typically responsible for executing this action."
     },
     "requiredDocumentation": {
       "type": "array",
-      "items": { "type": "string" },
+      "items": {
+        "type": "string"
+      },
       "description": "List of documents or evidence required to prove compliance (e.g., 'Client communication log entry', 'Suitability assessment update form', 'Internal memo for risk committee')."
     },
     "impactOnClientRelation": {
       "type": "string",
-      "enum": ["DIRECT_COMMUNICATION", "INTERNAL_PROCESSING", "NO_DIRECT_IMPACT"],
+      "enum": [
+        "DIRECT_COMMUNICATION",
+        "INTERNAL_PROCESSING",
+        "NO_DIRECT_IMPACT"
+      ],
       "description": "Indicates whether this action directly involves interaction with the client."
     }
   },
-  "required": ["actionId", "actionType", "relevantArticles", "actionDescription", "priority", "dueBy", "responsibleRole"],
+  "required": [
+    "actionId",
+    "actionType",
+    "relevantArticles",
+    "actionDescription",
+    "priority",
+    "dueBy",
+    "responsibleRole"
+  ],
   "additionalProperties": false
 }

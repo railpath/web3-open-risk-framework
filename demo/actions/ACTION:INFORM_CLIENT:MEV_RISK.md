@@ -1,18 +1,23 @@
 ```yaml
-actionId: "ACTION:INFORM_CLIENT:MEV_RISK"
-actionType: "INFORM_CLIENT"
-relevantArticles: ["FIDLEG_Art8", "FIDLEG_Art9"]
-actionDescription: "Inform client about MEV exploitation risks affecting their DeFi investments, including potential impact on their portfolio and available mitigation options."
-priority: "HIGH"
-dueBy: "48_HOURS"
-responsibleRole: ["FRONT_OFFICE", "COMPLIANCE"]
-requiredDocumentation: [
-  "Client communication log entry",
-  "Risk disclosure documentation",
-  "Portfolio impact assessment",
-  "Mitigation options presentation"
-]
-impactOnClientRelation: "DIRECT_COMMUNICATION"
+actionId: ACTION:INFORM_CLIENT:MEV_RISK
+actionType: INFORM_CLIENT
+relevantArticles:
+  - FIDLEG_Art8
+  - FIDLEG_Art9
+actionDescription: >-
+  Inform client about MEV exploitation risks affecting their DeFi investments, including potential
+  impact on their portfolio and available mitigation options.
+priority: HIGH
+dueBy: 48_HOURS
+responsibleRole:
+  - FRONT_OFFICE
+  - COMPLIANCE
+requiredDocumentation:
+  - Client communication log entry
+  - Risk disclosure documentation
+  - Portfolio impact assessment
+  - Mitigation options presentation
+impactOnClientRelation: DIRECT_COMMUNICATION
 ```
 
 # Inform Client About MEV Risk

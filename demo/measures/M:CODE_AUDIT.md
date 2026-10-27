@@ -5,7 +5,7 @@ id: M:CODE_AUDIT
 title: Professional Smart Contract Security Audit
 type: Measure
 version: '1.0'
-lastUpdate: 2026-01-14T00:00:00.000Z
+lastUpdate: '2026-01-14T00:00:00.000Z'
 impactPotential: HIGH
 difficulty: MEDIUM
 riskReductionScope:
@@ -129,7 +129,7 @@ time_to_fix: "< 2 weeks for critical issues"
 
 - **R:SMART_CONTRACT_VULNERABILITY** - Primary risk this measure mitigates
 - **R:GOVERNANCE_ATTACK** - Governance contracts require audit
-- **R:FLASH_LOAN_ATTACKS** - Economic exploits need audit review
+- **FLASH LOAN ATTACKS (unmodelled demo concept)** - Economic exploits need audit review
 
 ## Related Indicators
 

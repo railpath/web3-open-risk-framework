@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "operationalUse": false,
+  "entries": [
+    {
+      "file": "risks/R:BRIDGE_EXPLOIT.FIDLEG.md",
+      "id": "R:BRIDGE_EXPLOIT.FIDLEG",
+      "reason": "Legacy metadata does not conform to the current regulatory profile. Claims and deadlines are not independently verified.",
+      "legacy": {
+        "fidleg": {
+          "articles": [
+            {
+              "art": 72,
+              "section": "Operational Risks",
+              "relevance": "HIGH",
+              "rationale": "Bridge infrastructure represents critical operational dependency with systemic implications"
+            }
+          ],
+          "risk_level": "HIGH",
+          "indicators": [
+            "I:BRIDGE_TVL.FIDLEG",
+            "I:AUDIT_STATUS"
+          ],
+          "actions": [
+            "ACT:BRIDGE_TVL_LIMIT.FIDLEG",
+            "ACT:REQUIRE_MULTI_AUDIT.FIDLEG"
+          ],
+          "customer_impact": {
+            "suitability_restriction": true,
+            "disclosure_required": true,
+            "monitoring_frequency": "DAILY"
+          }
+        }
+      }
+    },
+    {
+      "file": "risks/R:MEV_EXPLOITATION.FIDLEG.md",
+      "id": "R:MEV_EXPLOITATION.FIDLEG",
+      "reason": "Legacy metadata does not conform to the current regulatory profile. Claims and deadlines are not independently verified.",
+      "legacy": {
+        "regulatoryExtensions": {
+          "fidleg": {
+            "fidlegImpactCategory": "MARKET_INTEGRITY_CONCERN",
+            "relevantArticles": [
+              "FIDLEG_Art142",
+              "FIDLEG_Art8",
+              "FIDLEG_Art9",
+              "GwG_Art6"
+            ],
+            "complianceStatus": "NON_COMPLIANT",
+            "requiredFidlegActions": [
+              {
+                "actionId": "ACTION:REPORT_TO_FINMA:MEV_ABUSE",
+                "actionType": "REPORT_TO_FINMA",
+                "priority": "CRITICAL",
+                "dueBy": "24_HOURS",
+                "responsibleRole": [
+                  "COMPLIANCE",
+                  "LEGAL"
+                ],
+                "triggeredByOutcome": "severity:CRITICAL",
+                "contextParameters": {
+                  "riskType": "MEV_EXPLOITATION",
+                  "protocolName": "DeFi Protocol",
+                  "reasonCode": "MARKET_ABUSE_DETECTED"
+                }
+              },
+              {
+                "actionId": "ACTION:INFORM_CLIENT:MEV_RISK",
+                "actionType": "INFORM_CLIENT",
+                "priority": "HIGH",
+                "dueBy": "48_HOURS",
+                "responsibleRole": [
+                  "FRONT_OFFICE",
+                  "COMPLIANCE"
+                ],
+                "triggeredByOutcome": "severity:CRITICAL",
+                "contextParameters": {
+                  "riskType": "MEV_EXPLOITATION",
+                  "clientImpact": "POTENTIAL_LOSS",
+                  "reasonCode": "MARKET_MANIPULATION_RISK"
+                }
+              },
+              {
+                "actionId": "ACTION:FILE_AML_REPORT_MROS",
+                "actionType": "FILE_AML_REPORT_MROS",
+                "priority": "HIGH",
+                "dueBy": "24_HOURS",
+                "responsibleRole": [
+                  "COMPLIANCE"
+                ],
+                "triggeredByOutcome": "severity:CRITICAL",
+                "contextParameters": {
+                  "riskType": "MEV_EXPLOITATION",
+                  "suspiciousActivity": "MARKET_MANIPULATION",
+                  "reasonCode": "AML_REPORTING_REQUIRED"
+                }
+              }
+            ]
+          }
+        },
+        "extensions": [
+          "fidleg"
+        ]
+      }
+    },
+    {
+      "file": "indicators/I:BRIDGE_TVL.FIDLEG.md",
+      "id": "I:BRIDGE_TVL.FIDLEG",
+      "reason": "Legacy metadata does not conform to the current regulatory profile. Claims and deadlines are not independently verified.",
+      "legacy": {
+        "regulatoryExtensions": {
+          "fidleg": {
+            "indicator_type": null,
+            "articles": [],
+            "thresholds": {},
+            "monitoring_frequency": null,
+            "alert_threshold": null,
+            "action_threshold": null
+          }
+        },
+        "extensions": [
+          "fidleg"
+        ]
+      }
+    },
+    {
+      "file": "indicators/I:MEV_DETECTION.FIDLEG.md",
+      "id": "I:MEV_DETECTION.FIDLEG",
+      "reason": "Legacy metadata does not conform to the current regulatory profile. Claims and deadlines are not independently verified.",
+      "legacy": {
+        "regulatoryExtensions": {
+          "fidleg": {
+            "indicator_type": null,
+            "articles": [],
+            "thresholds": {},
+            "monitoring_frequency": null,
+            "alert_threshold": null,
+            "action_threshold": null
+          }
+        },
+        "extensions": [
+          "fidleg"
+        ]
+      }
+    }
+  ]
+}

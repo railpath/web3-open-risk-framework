@@ -11,14 +11,7 @@ export function searchRisks(query: string): Risk[] {
   const lowerQuery = query.toLowerCase()
   
   return allRisks
-    .map(risk => {
-      try {
-        return parseRisk(risk.filePath)
-      } catch (error) {
-        return null
-      }
-    })
-    .filter((risk): risk is Risk => risk !== null)
+    .map(risk => parseRisk(risk.filePath))
     .filter(risk => {
       // Search in metadata
       const metadataMatch = Object.values(risk.metadata)

@@ -2,7 +2,12 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Web3 Indicator Entry",
   "type": "object",
-  "required": ["id", "title", "version", "lastUpdate"],
+  "required": [
+    "id",
+    "title",
+    "version",
+    "lastUpdate"
+  ],
   "properties": {
     "id": {
       "type": "string",
@@ -29,10 +34,16 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["name"],
+        "required": [
+          "name"
+        ],
         "properties": {
-          "name": { "type": "string" },
-          "description": { "type": "string" }
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
         }
       },
       "description": "Conditions that must be met for this indicator to be calculated"
@@ -41,10 +52,16 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["name"],
+        "required": [
+          "name"
+        ],
         "properties": {
-          "name": { "type": "string" },
-          "description": { "type": "string" }
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
         }
       },
       "description": "Structured methodology steps"
@@ -57,7 +74,9 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["name"],
+            "required": [
+              "name"
+            ],
             "properties": {
               "name": {
                 "type": "string"
@@ -78,11 +97,20 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["type"],
+            "required": [
+              "type"
+            ],
             "properties": {
               "type": {
                 "type": "string",
-                "enum": ["oracle", "api", "onChain", "offChain", "indexer", "custom"]
+                "enum": [
+                  "oracle",
+                  "api",
+                  "onChain",
+                  "offChain",
+                  "indexer",
+                  "custom"
+                ]
               },
               "provider": {
                 "type": "string"
@@ -98,7 +126,14 @@
         },
         "frequency": {
           "type": "string",
-          "enum": ["realTime", "hourly", "daily", "weekly", "monthly", "onDemand"]
+          "enum": [
+            "realTime",
+            "hourly",
+            "daily",
+            "weekly",
+            "monthly",
+            "onDemand"
+          ]
         }
       }
     },
@@ -128,11 +163,18 @@
       "description": "Automated alert conditions",
       "items": {
         "type": "object",
-        "required": ["severity", "condition"],
+        "required": [
+          "severity",
+          "condition"
+        ],
         "properties": {
           "severity": {
             "type": "string",
-            "enum": ["critical", "warning", "info"]
+            "enum": [
+              "critical",
+              "warning",
+              "info"
+            ]
           },
           "condition": {
             "type": "string"
@@ -147,10 +189,16 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["name"],
+        "required": [
+          "name"
+        ],
         "properties": {
-          "name": { "type": "string" },
-          "description": { "type": "string" }
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
         }
       },
       "description": "Known limitations or caveats of this indicator"
@@ -159,13 +207,27 @@
       "type": "array",
       "items": {
         "type": "string",
-        "enum": ["fidleg", "euMiFID", "usSec", "ukFCA", "sgMAS"]
+        "enum": [
+          "fidleg",
+          "euMiFID",
+          "usSec",
+          "ukFCA",
+          "sgMAS"
+        ]
       },
       "description": "List of active regulatory extensions for this indicator"
     },
     "regulatoryExtensions": {
       "type": "object",
       "description": "Modular regulatory extensions for different jurisdictions"
+    },
+    "reviewStatus": {
+      "type": "string",
+      "const": "UNREVIEWED",
+      "description": "Generic catalogue metadata is not a subject-specific assessment. Use the contextual-assessment profile for assessed objects."
+    },
+    "reviewNote": {
+      "type": "string"
     }
   }
 }

@@ -2,19 +2,19 @@
   "name": "@risk-catalogue/parser",
   "version": "1.0.0",
   "description": "TypeScript parser for the Risk Catalogue markdown files",
-  "main": "dist/src/index.js",
-  "types": "dist/src/index.d.ts",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsc",
     "lint": "eslint . --ext .ts",
     "lint:fix": "eslint . --ext .ts --fix",
     "prepare": "husky install",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "npm run build && node --test test/*.test.cjs && npm test --prefix scripts",
     "validate:catalogue": "node ../scripts/validate-markdown.mjs",
     "validate:catalogue:references": "npm run validate-references --prefix ../scripts",
     "validate:catalogue:all": "npm run validate:catalogue && npm run validate:catalogue:references",
-    "validate:demo": "npm run validate --prefix ./scripts",
-    "validate:demo:references": "npm run validate-references --prefix ./scripts",
+    "validate:demo": "npm run build --prefix ./scripts && node scripts/dist/validate-markdown.js",
+    "validate:demo:references": "npm run build --prefix ./scripts && node scripts/dist/validate-references.js",
     "validate:demo:all": "npm run validate:demo && npm run validate:demo:references",
     "validate:all": "npm run validate:catalogue:all && npm run validate:demo:all",
     "audit:indicators": "node ../scripts/audit-risk-indicators.mjs"
@@ -30,6 +30,8 @@
   "author": "Risk Catalogue Team",
   "license": "MIT",
   "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
     "js-yaml": "^4.1.0"
   },
   "devDependencies": {

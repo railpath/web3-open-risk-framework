@@ -33,7 +33,7 @@ export function extractFrontmatterFromCodeblock(content: string): FrontmatterRes
     }
     
     // Validate required fields
-    const requiredFields = ['id', 'title', 'category', 'type', 'scope', 'owner']
+    const requiredFields = ['id', 'title', 'category', 'type', 'scopes', 'owners']
     for (const field of requiredFields) {
       if (!(field in metadata)) {
         throw new Error(`PARSE_ERROR: Missing required field '${field}' in YAML metadata`)

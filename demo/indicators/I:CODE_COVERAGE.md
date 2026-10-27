@@ -3,8 +3,8 @@
 ```yaml
 id: I:CODE_COVERAGE
 title: Code Coverage
-version: "1.0"
-lastUpdate: 2026-01-14T00:00:00.000Z
+version: '1.0'
+lastUpdate: '2026-01-14T00:00:00.000Z'
 preconditions: []
 methodology: []
 limitations: []

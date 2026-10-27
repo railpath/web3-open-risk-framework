@@ -23,6 +23,7 @@ const schemaDir = path.resolve(scriptDir, '..', '..', 'schema');
 
 // File type configurations
 const fileTypes: FileType[] = [
+    { name: 'Action', pattern: /actions\/[\w_\-:.]+\.md$/, schema: '../extensions/fidleg/schema/fidleg-action.schema.json' },
     {
         name: 'Risk',
         pattern: /risks\/[\w_\-:.]+\.md$/,

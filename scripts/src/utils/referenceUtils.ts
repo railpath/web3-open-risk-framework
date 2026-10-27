@@ -42,7 +42,7 @@ export function extractReferences(content: string): ExtractedReferences {
   }
 
   // Find ACTION: references (FIDLEG actions)
-  const actionMatches = content.match(/ACTION:[A-Z_]+:[A-Z_]+/g);
+  const actionMatches = content.match(/ACTION:[A-Z_]+(?::[A-Z_]+)?/g);
   if (actionMatches) {
     actionRefs.push(...new Set(actionMatches));
   }

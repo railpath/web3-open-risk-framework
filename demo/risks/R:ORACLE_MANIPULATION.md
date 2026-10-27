@@ -19,11 +19,8 @@ objectives:
 indicators:
   - I:ORACLE_PRICE_DEVIATION
   - I:ORACLE_SOURCE_COUNT
-  - I:ORACLE_UPDATE_FREQUENCY
 measures:
   - M:ORACLE_DIVERSIFICATION
-  - M:PRICE_BOUNDS
-  - M:TIME_WEIGHTED_AVERAGE
 severity: HIGH
 probability: MEDIUM
 impact: HIGH
@@ -78,22 +75,22 @@ Indicators for detecting oracle manipulation risk:
 
 - **I:ORACLE_PRICE_DEVIATION**: Variance between oracle sources
 - **I:ORACLE_SOURCE_COUNT**: Number of independent data sources
-- **I:ORACLE_UPDATE_FREQUENCY**: Time between price updates
-- **I:ORACLE_RESPONSE_TIME**: Latency in price feed delivery
+- **ORACLE UPDATE FREQUENCY (unmodelled demo concept)**: Time between price updates
+- **ORACLE RESPONSE TIME (unmodelled demo concept)**: Latency in price feed delivery
 
 ## Measures
 
 Potential mitigation strategies:
 
 - **M:ORACLE_DIVERSIFICATION**: Multiple independent oracle providers
-- **M:PRICE_BOUNDS**: Maximum price change limits per update
-- **M:TIME_WEIGHTED_AVERAGE**: TWAP to prevent flash manipulation
-- **M:CIRCUIT_BREAKERS**: Automatic protocol pause on anomalies
-- **M:ORACLE_MONITORING**: Real-time deviation alerts
+- **PRICE BOUNDS (unmodelled demo concept)**: Maximum price change limits per update
+- **TIME WEIGHTED AVERAGE (unmodelled demo concept)**: TWAP to prevent flash manipulation
+- **CIRCUIT BREAKERS (unmodelled demo concept)**: Automatic protocol pause on anomalies
+- **ORACLE MONITORING (unmodelled demo concept)**: Real-time deviation alerts
 
 ## Related Risks
 
-- **R:FLASH_LOAN_ATTACKS**: Flash loans enable oracle manipulation
+- **FLASH LOAN ATTACKS (unmodelled demo concept)**: Flash loans enable oracle manipulation
 - **R:LIQUIDITY_CRISIS**: Low liquidity enables price manipulation
-- **R:MEV_EXPLOITATION**: Validators can manipulate oracle update timing
+- **MEV EXPLOITATION (unmodelled demo concept)**: Validators can manipulate oracle update timing
 - **R:SMART_CONTRACT_VULNERABILITY**: Oracle integration bugs

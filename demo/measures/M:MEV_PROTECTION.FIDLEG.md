@@ -1,28 +1,33 @@
 ```yaml
 id: M:MEV_PROTECTION.FIDLEG
-title: "MEV Protection System (Protocol Assessment)"
-description: "Implementation of MEV protection systems for DeFi protocol evaluation, including monitoring and risk mitigation measures"
-type: "Measure"
-version: "1.0"
-lastUpdate: "2024-01-15"
+title: MEV Protection System (Protocol Assessment)
+description: >-
+  Implementation of MEV protection systems for DeFi protocol evaluation, including monitoring and
+  risk mitigation measures
+type: Measure
+version: '1.0'
+lastUpdate: '2024-01-15'
 impactPotential: HIGH
 difficulty: HIGH
 riskReductionScope:
   severity: true
   likelihood: true
   persistence: true
-extensions: ["fidleg"]
+extensions:
+  - fidleg
 regulatoryExtensions:
   fidleg:
-    relevantArticles: ["FIDLEG_Art142", "FIDLEG_Art72"]
-    regulatoryRequirement: "MANDATORY"
+    relevantArticles:
+      - FIDLEG_Art142
+      - FIDLEG_Art72
+    regulatoryRequirement: MANDATORY
     fidlegActionTriggers:
-      - condition: "MEV detection threshold exceeded"
-        actionId: "ACTION:REPORT_TO_FINMA:MEV_ABUSE"
-        impactCategory: "REGULATOR_IMPACT"
-      - condition: "Critical MEV pattern detected"
-        actionId: "ACTION:INFORM_CLIENT:MEV_RISK"
-        impactCategory: "CLIENT_IMPACT"
+      - condition: MEV detection threshold exceeded
+        actionId: ACTION:REPORT_TO_FINMA:MEV_ABUSE
+        impactCategory: REGULATOR_IMPACT
+      - condition: Critical MEV pattern detected
+        actionId: ACTION:INFORM_CLIENT:MEV_RISK
+        impactCategory: CLIENT_IMPACT
 ```
 
 # MEV Protection System (FIDLEG Compliant)
