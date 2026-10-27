@@ -16,4 +16,4 @@ A described-object observation can support qualitative background when its objec
 
 ## Detailed interpretation when needed
 
-For active numerical thresholds use explicit metric/unit/domain, non-overlapping intervals, boundaries, context and support. Existing strict-v1 threshold-policy objects remain available under their original reviewed-use rules. No threshold table, 100% influence or indicator weighting is mandatory for a quick qualitative judgement. Repeated dashboards sharing one feed do not automatically double the evidence or likelihood.
+For active numerical thresholds use explicit metric/unit/domain, non-overlapping intervals, boundaries, context and support. The previous v1 threshold-policy runtime has been retired; historical examples remain archived. No threshold table, 100% influence or indicator weighting is mandatory for a quick qualitative judgement. Repeated dashboards sharing one feed do not automatically double the evidence or likelihood.

@@ -1,0 +1,217 @@
+[
+  {
+    "subject": {
+      "kind": "PROTOCOL",
+      "label": "Aave V3 supplier pilot (illustrative)",
+      "identityStatus": "DESCRIBED"
+    },
+    "purpose": {
+      "question": "Can the selected use be understood and judged under these explicit example assumptions?",
+      "objective": "Explain material exposure without a calibrated rating"
+    },
+    "context": {
+      "preset": {
+        "id": "P:PROTOCOL_SUPPLIER",
+        "revision": "1"
+      },
+      "assumptions": []
+    },
+    "findings": [
+      {
+        "risk": {
+          "id": "R:LIQUIDITY"
+        },
+        "applicability": "APPLICABLE",
+        "judgement": "Withdrawal availability is a relevant condition to watch; no live withdrawal availability is claimed.",
+        "rationale": "The example supports qualitative reasoning; a current numerical observation would be needed only to assert current execution or exposure metrics.",
+        "basis": [
+          {
+            "kind": "ANALYST_JUDGEMENT",
+            "note": "Illustrative method trial, not a current real-object rating or empirical probability."
+          }
+        ],
+        "id": "F:1"
+      }
+    ],
+    "balance": {
+      "protectiveFactors": [
+        "The selected assumptions avoid introducing unrelated leverage."
+      ],
+      "limitations": [
+        "Current deployment and market state have not been asserted or verified."
+      ]
+    },
+    "conclusion": {
+      "decision": "WATCH",
+      "rationale": "The illustrative use can be considered with the stated limits and targeted monitoring.",
+      "stoppingReason": "Further measurement is not required for this limited explanatory question.",
+      "revisitTriggers": [
+        "A selected assumption changes or a live-position decision is requested."
+      ]
+    },
+    "id": "A:SYNTHETIC_V2_0",
+    "revision": "1",
+    "author": "synthetic pilot author",
+    "asOf": "2026-10-27T12:00:00Z",
+    "profile": "risk-methodology/v2",
+    "kind": "ASSESSMENT",
+    "coverage": "FOCUSED_SELECTED_RISKS",
+    "completion": "COMPLETED"
+  },
+  {
+    "subject": {
+      "kind": "TOKEN",
+      "label": "Native USDC holder pilot (illustrative)",
+      "identityStatus": "DESCRIBED"
+    },
+    "purpose": {
+      "question": "Can the selected use be understood and judged under these explicit example assumptions?",
+      "objective": "Explain material exposure without a calibrated rating"
+    },
+    "context": {
+      "preset": {
+        "id": "P:NATIVE_TOKEN_UNLEVERED",
+        "revision": "1"
+      },
+      "assumptions": []
+    },
+    "findings": [
+      {
+        "risk": {
+          "id": "R:RESERVE_STABLECOIN"
+        },
+        "applicability": "APPLICABLE",
+        "judgement": "Issuer and redemption-route dependencies remain relevant under the stated example assumptions.",
+        "rationale": "The example supports qualitative reasoning; a current numerical observation would be needed only to assert current execution or exposure metrics.",
+        "basis": [
+          {
+            "kind": "ANALYST_JUDGEMENT",
+            "note": "Illustrative method trial, not a current real-object rating or empirical probability."
+          }
+        ],
+        "id": "F:1"
+      }
+    ],
+    "balance": {
+      "protectiveFactors": [
+        "The selected assumptions avoid introducing unrelated leverage."
+      ],
+      "limitations": [
+        "Current deployment and market state have not been asserted or verified."
+      ]
+    },
+    "conclusion": {
+      "decision": "ACCEPT",
+      "rationale": "Residual dependency is explicitly accepted for this hypothetical example, not a recommendation about a real holding.",
+      "stoppingReason": "Further measurement is not required for this limited explanatory question.",
+      "revisitTriggers": [
+        "A selected assumption changes or a live-position decision is requested."
+      ]
+    },
+    "id": "A:SYNTHETIC_V2_1",
+    "revision": "1",
+    "author": "synthetic pilot author",
+    "asOf": "2026-10-27T12:00:00Z",
+    "profile": "risk-methodology/v2",
+    "kind": "ASSESSMENT",
+    "coverage": "FOCUSED_SELECTED_RISKS",
+    "completion": "COMPLETED"
+  },
+  {
+    "subject": {
+      "kind": "PROTOCOL",
+      "label": "Treno borrower teaching example",
+      "identityStatus": "DESCRIBED"
+    },
+    "purpose": {
+      "question": "Can the selected use be understood and judged under these explicit example assumptions?",
+      "objective": "Explain material exposure without a calibrated rating"
+    },
+    "context": {
+      "preset": {
+        "id": "P:COLLATERAL_BORROWER",
+        "revision": "1"
+      },
+      "assumptions": []
+    },
+    "findings": [
+      {
+        "risk": {
+          "id": "R:COLLATERAL_LIQUIDATION"
+        },
+        "applicability": "APPLICABLE",
+        "judgement": "The authored repricing step illustrates liquidation eligibility under hypothetical parameters.",
+        "rationale": "The example supports qualitative reasoning; a current numerical observation would be needed only to assert current execution or exposure metrics.",
+        "basis": [
+          {
+            "kind": "ANALYST_JUDGEMENT",
+            "note": "Illustrative method trial, not a current real-object rating or empirical probability."
+          }
+        ],
+        "models": [
+          {
+            "kind": "HEALTH_FACTOR",
+            "id": "initial",
+            "basis": "ASSUMED",
+            "assumptions": [
+              "Hypothetical teaching inputs; debt and threshold held fixed; no execution, fees or probability model."
+            ],
+            "unit": "USD",
+            "inputs": {
+              "collateralValue": 10000,
+              "debtValue": 6000,
+              "liquidationThreshold": 0.8
+            },
+            "result": {
+              "status": "CALCULATED",
+              "value": 1.3333333333333333
+            }
+          },
+          {
+            "kind": "HEALTH_FACTOR",
+            "id": "stress",
+            "basis": "ASSUMED",
+            "assumptions": [
+              "Hypothetical teaching inputs; debt and threshold held fixed; no execution, fees or probability model."
+            ],
+            "unit": "USD",
+            "inputs": {
+              "collateralValue": 7000,
+              "debtValue": 6000,
+              "liquidationThreshold": 0.8
+            },
+            "result": {
+              "status": "CALCULATED",
+              "value": 0.9333333333333333
+            }
+          }
+        ],
+        "id": "F:1"
+      }
+    ],
+    "balance": {
+      "protectiveFactors": [
+        "The hypothetical borrower could assess a lower debt or additional collateral; feasibility is not verified."
+      ],
+      "limitations": [
+        "Current deployment and market state have not been asserted or verified."
+      ]
+    },
+    "conclusion": {
+      "decision": "WATCH",
+      "rationale": "The illustrative use can be considered with the stated limits and targeted monitoring.",
+      "stoppingReason": "Further measurement is not required for this limited explanatory question.",
+      "revisitTriggers": [
+        "A selected assumption changes or a live-position decision is requested."
+      ]
+    },
+    "id": "A:SYNTHETIC_V2_2",
+    "revision": "1",
+    "author": "synthetic pilot author",
+    "asOf": "2026-10-27T12:00:00Z",
+    "profile": "risk-methodology/v2",
+    "kind": "ASSESSMENT",
+    "coverage": "FOCUSED_SELECTED_RISKS",
+    "completion": "COMPLETED"
+  }
+]

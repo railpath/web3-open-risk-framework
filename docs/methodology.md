@@ -38,4 +38,4 @@ A fictional holding worth 100 after a 50% price shock is worth 50; temporary acc
 
 ## Compatibility and scope
 
-Historical `risk-methodology/v1` records retain their strict contracts and CLI semantics. New assessment authoring defaults to v2. Old definition-level MEDIUM ratings are not converted to new assessments. Existing catalogue entries remain unreviewed until the subsequent item-level review. This methodology makes no standards/compliance certification or empirically calibrated real-object rating claim.
+`risk-methodology/v2` is the only active contract for authoring and validation. Retired v1 and mixed-profile inputs are rejected; historical reports/code remain archived in Git. Old definition-level MEDIUM ratings are not converted to new assessments. Existing catalogue entries remain unreviewed until the subsequent item-level review. This methodology makes no standards/compliance certification or empirically calibrated real-object rating claim.

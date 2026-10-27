@@ -1,6 +1,6 @@
 # Getting Started with the Web3 Open Risk Framework
 
-For new assessments, start with the [qualitative-first methodology](methodology.md) and the [short authoring workflow](assessment.md). The templates below also cover historical catalogue and full-assessment formats; they do not impose the v1 evidence/review requirements on a new v2 qualitative judgement.
+For new assessments, start with the [qualitative-first methodology](methodology.md) and the [short authoring workflow](assessment.md). The templates below also cover catalogue definition/demo formats. Active methodology assessment authoring and validation use v2 only.
 
 Welcome! This guide will help you get up and running with the Web3 Open Risk Framework in under 15 minutes.
 

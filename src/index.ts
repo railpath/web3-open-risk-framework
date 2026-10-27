@@ -14,7 +14,6 @@ export { searchCachedRisks } from './parser'
 export { clearRiskCache } from './parser'
 export type { Risk, RiskParserOptions, RiskListItem } from './types'
 
-export { methodologySemanticErrors } from './methodology-semantics'
 export { validateMethodologyRecord } from './methodology'
 export { validateMethodologyRegistry } from './methodology-registry'
 export { evaluateQualitativeRegistry } from './methodology-v2-policy'

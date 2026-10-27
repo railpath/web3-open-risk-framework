@@ -1,6 +1,6 @@
 # Qualitative assessment: default and enrichment
 
-Use `risk-methodology/v2`; the source contracts are core `methodology-v2-contracts.ts` and parity-generated portable schemas in `../schema/methodology-v2/`. Historical full-v1 assessments remain readable; they are not the default authoring form.
+Use `risk-methodology/v2`; the source contracts are core `methodology-v2-contracts.ts` and parity-generated portable schemas in `../schema/methodology-v2/`. v2 is the only active format. Historical full-v1 assessments are archived and rejected by current validators.
 
 ## Small default input
 
@@ -18,7 +18,7 @@ A general described object does not require a version placeholder. A ticker or u
 
 ## Enrich the same record
 
-Keep the assessment ID, advance revision and preserve referenced catalogue IDs when adding detail. Supporting SOURCE and OBSERVATION records can be reused across findings/assessments; a finding points to them by ID/revision. No second risk catalogue is created. Historical and new profiles are explicitly dispatched; no silent v1 downgrade or conversion of inherited catalogue ratings occurs.
+Keep the assessment ID, advance revision and preserve referenced catalogue IDs when adding detail. Supporting SOURCE and OBSERVATION records can be reused across findings/assessments; a finding points to them by ID/revision. No second risk catalogue is created. Only v2 is accepted; no conversion of retired v1 inputs or inherited catalogue ratings occurs.
 
 Enrichment includes explicit source citations, current observations, configuration assertions, empirical probabilities, verified effects, independently reviewed findings or live-position assertions. A stronger claim must meet its own requirements. Qualitative analyst reasoning does not require a specialist approved rubric or statistical calibration.
 

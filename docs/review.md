@@ -10,7 +10,7 @@ Independent review is optional unless explicitly claimed or required by a chosen
 
 Read structural validity, context consistency, support basis, completion/review status and per-claim outcomes separately. Default qualitative success does not mean measured, calibrated, verified or independently reviewed. Errors block contradictory context or unsupported stronger claims. Warnings/information identify relevant limits without turning all absence of optional detail into an alarm.
 
-Representative acceptance cases cover a protocol supplier, native-token holder and deliberately authored borrower shock, plus unknown versus zero debt. Enrichment preserves the same assessment/catalogue identity. Historical v1 tests preserve legacy semantics; new authoring uses the qualitative default.
+Representative acceptance cases cover a protocol supplier, native-token holder and deliberately authored borrower shock, plus unknown versus zero debt. Enrichment preserves the same assessment/catalogue identity. Regression tests explicitly reject retired v1 records and mixed registries; authoring and validation use v2 only.
 
 ## Subsequent item-level phase
 

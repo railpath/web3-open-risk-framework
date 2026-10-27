@@ -134,4 +134,4 @@ For questions about the framework:
 
 ## Qualitative-first assessment authoring
 
-New assessment authoring defaults to `risk-methodology/v2`: a short qualitative judgement can be completed and later enriched under the same ID. The same catalogue supplies all risk/indicator/measure references. Live measurements, empirical probabilities, verified effects and independent review have additional checks only when asserted. Historical v1 records retain their old semantics. See [current methodology](docs/methodology.md) and [assessment workflow](docs/assessment.md).
+New assessment authoring defaults to `risk-methodology/v2`: a short qualitative judgement can be completed and later enriched under the same ID. The same catalogue supplies all risk/indicator/measure references. Live measurements, empirical probabilities, verified effects and independent review have additional checks only when asserted. v2 is the only active methodology profile; v1 inputs are rejected. Historical material remains in Git and archived reports. See [current methodology](docs/methodology.md) and [assessment workflow](docs/assessment.md).

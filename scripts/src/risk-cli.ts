@@ -14,7 +14,7 @@ function printUsage(): void {
   risk-cli validate references
   risk-cli validate all
   risk-cli template run --input <json-file> [--dry-run] [--max-repair-iterations N]
-  risk-cli methodology validate --input <methodology-v1.json>
+  risk-cli methodology validate --input <methodology-v2.json>
   risk-cli methodology create --input <brief.json> --author <identity> [--dry-run | --output <new.json>]
   risk-cli methodology validate-registry --input <registry.json> --at <UTC timestamp> [--target ID --revision REV] [--decision-use --use qualitative|claims] [--require-claim KIND]
 `);
