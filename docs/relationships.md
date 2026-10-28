@@ -6,10 +6,12 @@ Risk indicators and measures arrays select the current definition relationships.
 
 | Indicator role | Meaning |
 | --- | --- |
-| DIRECT | Describes the selected event/property itself when matched to the actual question. It does not establish its cause, probability or severity. |
+| DIRECT | Describes the explicitly named observable aspect of the selected risk definition. The risk’s indicator bullet identifies that aspect and any additional event conditions. It does not establish that every condition of the risk event holds, its cause, probability or severity. |
 | PRECONDITION | Describes a weakness, permission or enabling condition that may permit the event. Presence does not establish occurrence. |
 | CONSEQUENCE | Describes an outcome or downstream manifestation. It does not by itself diagnose the initiating cause or supply advance warning. |
 | CONTEXT | Helps interpret exposure, scale, constraints or a scenario. It is not a direct event detector. |
+
+DIRECT can describe a necessary aspect without establishing a complete event: authority availability is not its exercise, and gross issuance is not a violation of issuance rules. State that narrow aspect in the existing indicator bullet; no new observation field or live log is required. Use PRECONDITION for an enabling relationship, CONSEQUENCE for a downstream manifestation and CONTEXT for related interpretive information. A role is not an evidence-strength or completeness grade.
 
 The role is specific to the risk link. The same observation may be DIRECT for one risk and CONTEXT for another. Use only links that materially help. No indicator minimum, numeric dataset, causal score or role weighting is imposed. If a direct qualitative account is better than a proxy, leave the indicator list/map empty and explain why.
 

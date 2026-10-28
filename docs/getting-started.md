@@ -1,429 +1,191 @@
-# Getting Started with the Web3 Open Risk Framework
+# Getting started with qualitative risk assessment
 
-For new assessments, start with the [qualitative-first methodology](methodology.md) and the [short authoring workflow](assessment.md). The templates below also cover catalogue definition/demo formats. Active methodology assessment authoring and validation use v2 only.
+Start with a question, explicit assumptions and the few mechanisms that can change the conclusion. A completed qualitative judgement does not require a score, live feed, numerical threshold, independent reviewer or complete dataset. Use [methodology](methodology.md), [assessment](assessment.md) and [relationship selection](relationships.md).
 
-Welcome! This guide will help you get up and running with the Web3 Open Risk Framework in under 15 minutes.
+## Two different artifacts
 
-## 🎯 What You'll Learn
+A reusable definition describes a possible mechanism. An assessment references that definition for a stated subject, purpose and assumptions. A definition is not a current protocol/token rating, and a valid example is not verified protection or evidence of a real incident. The framework demo directory contains illustrative fixtures with declared limitations; it is not a production-readiness certificate.
 
-- How to use the framework for risk assessment
-- How to create your first risk definition
-- How to validate your work
-- How to extend the framework for your needs
+## Read an existing reusable definition
 
-## 📋 Prerequisites
+The following is the existing canonical bridge definition, reproduced to show fenced YAML, current taxonomy, per-link indicator roles and explanatory sections. Its unchanged historical grades are explicitly UNREVIEWED compatibility metadata. They are not suggested grades for a new definition or defaults for an assessment. Do not create a duplicate file with this ID.
 
-- Basic understanding of Web3/DeFi concepts
-- Familiarity with Markdown and YAML
-- Node.js installed (for validation scripts)
-- Git (optional, for version control)
-
----
-
-## 🚀 Quick Start (5 Minutes)
-
-### 1. Explore the Demo Examples
-
-The `demo/` directory contains production-ready examples:
-
-```bash
-demo/
-├── risks/        # 7 example risks across all categories
-├── indicators/   # 11 measurement indicators
-├── measures/     # 7 mitigation strategies
-└── assessments/  # 2 assessment examples
-```
-
-**Start here:** Open `demo/risks/R:SMART_CONTRACT_VULNERABILITY.md` to see a complete risk definition.
-
-### 2. Understand the Structure
-
-Every risk file follows this pattern:
-
-```markdown
-# Risk: [Title]
+````markdown
+# Bridge Exploit Risk
 
 ```yaml
-id: R:RISK_NAME
-title: Descriptive Title
-category: FINANCIAL | TECHNICAL | DEPENDENCY | etc.
-type: QUANTITATIVE | QUALITATIVE | HYBRID
-scopes: [LENDING, TRADING, etc.]
-owners: [INVESTOR, OPERATOR, etc.]
-indicators: [I:INDICATOR_1, I:INDICATOR_2]
-measures: [M:MEASURE_1, M:MEASURE_2]
-```\`
-
-## Description
-[What is this risk?]
-
-## Context
-[Why does it matter in Web3?]
-
-## Indicators
-[How do you measure it?]
-
-## Measures
-[How do you mitigate it?]
-\```
-
-### 3. Review Core Concepts
-
-Read these foundation docs (10 minutes total):
-
-1. **[Philosophy](./philosophy.md)** - Framework principles (3 min)
-2. **[Terminology](./terminology.md)** - Key terms (5 min)
-3. **[Risk Template](./risk.md)** - Structure guide (2 min)
-
----
-
-## 📝 Create Your First Risk (10 Minutes)
-
-Let's create a risk for **Bridge Exploit** as a practical example.
-
-### Step 1: Choose Your File Location
-
-```bash
-# Navigate to your working directory
-cd demo/risks/
-
-# Create your risk file (use R: prefix)
-touch R:BRIDGE_EXPLOIT.md
-```
-
-### Step 2: Add YAML Frontmatter
-
-Copy this template and customize:
-
-```yaml
----
-id: R:BRIDGE_EXPLOIT
-title: Cross-Chain Bridge Exploit Risk
-category: TECHNICAL
+id: R:BRIDGE_EXPLOITS
+title: Bridge Exploit Risk
+category: DEPENDENCY
 type: HYBRID
 scopes:
-  - INFRASTRUCTURE
-  - PROTOCOL
+  - NETWORK
+  - CUSTODY
+  - APPLICATION
 owners:
+  - TEAM
   - OPERATOR
-  - PROTOCOL_TEAM
+  - INVESTOR
+  - PROVIDER
 objectives:
   - type: VALUE
     direction: DECREASE
-    goal: PREVENT
+    goal: INCREASE
+  - type: TRUST
+    direction: DECREASE
+    goal: INCREASE
 indicators:
-  - I:BRIDGE_TVL
-  - I:AUDIT_STATUS
+  - I:SIDECHAIN_INTEROPERABILITY
+  - I:EXPLOIT
+  - I:SECURITY_GAP
+indicatorRoles:
+  I:SIDECHAIN_INTEROPERABILITY: CONTEXT
+  I:EXPLOIT: DIRECT
+  I:SECURITY_GAP: PRECONDITION
 measures:
-  - M:CODE_AUDIT
-  - M:MULTI_SIG_CONTROL
-severity: CRITICAL
+  - M:BRIDGE_SECURITY
+severity: MEDIUM
 probability: MEDIUM
-impact: CRITICAL
----
+impact: MEDIUM
+ratingReviewStatus: UNREVIEWED
+ratingReviewNote: >-
+  Definition and relationships editorially corrected for qualitative use on 2026-10-28. Required
+  legacy rating fields are retained for compatibility only; they are not validated defaults,
+  probabilities or a current subject-specific assessment.
 ```
-
-### Step 3: Write the Description
-
-```markdown
-## 📋 Description
-
-Cross-chain bridges are critical infrastructure that enable asset transfers 
-between blockchains. Bridge exploits occur when attackers compromise the 
-smart contracts or validators securing locked assets, leading to unauthorized 
-minting or withdrawal of funds.
-
-Historical losses from bridge exploits exceed $2.5 billion, representing 
-~50% of all DeFi hacks.
-```
-
-### Step 4: Add Context and Mitigation
-
-```markdown
-## 🔍 Context
-
-Bridges are particularly vulnerable because:
-- Large concentrations of value in single contracts
-- Complex cross-chain validation logic
-- Limited options for recovery after exploit
-- Often the weakest link in multi-chain ecosystems
-
-## 🛡️ Measures
-
-- **M:CODE_AUDIT** - Multiple independent security audits
-- **M:MULTI_SIG_CONTROL** - Distributed validator control
-- **M:TVL_LIMITS** - Gradual rollout with TVL caps
-```
-
-### Step 5: Validate Your Work
-
-```bash
-cd ../../scripts
-npm install
-npm run validate
-```
-
-Expected output:
-```
-✓ All files passed validation!
-✓ All references are valid!
-```
-
----
-
-## 🔬 Working with Indicators
-
-Indicators measure risks quantitatively. Let's create one for our bridge risk.
-
-### Create `I:BRIDGE_TVL.md`
-
-```yaml
----
-id: I:BRIDGE_TVL
-title: Bridge Total Value Locked
-type: Indicator
-version: '1.0'
----
 
 ## Description
 
-Tracks the total value locked in a bridge contract. Higher TVL increases 
-the economic incentive for attacks and potential impact of exploits.
+An attacker causes a cross-chain bridge to accept an unauthorized message, release/issue assets incorrectly or violate the intended accounting/control rule, harming users with locked assets, representations or dependent operations. The exploited verifier, authority or state transition must be identified or explicitly assumed in a model. Use of a bridge is exposure, not evidence of an exploit.
 
-## Methodology
+## Context
 
-- **Data Source:** On-chain contract balance queries
-- **Calculation:** Sum of all assets locked in bridge contracts
-- **Update Frequency:** Real-time or hourly snapshots
-- **Formula:** `TVL = Σ(Asset_i × Price_i) for all locked assets`
+Bridges differ: lock/mint, burn/mint, liquidity routing and arbitrary message passing need not share the same escrow or validator model. A valid source transaction alone does not prove authorized destination execution. Key compromise, invalid proof acceptance, replay or state/accounting defects are distinct possible paths; not every bridge suffers all of them. No unsupported historical loss totals or comparative age/security ranking is retained.
 
-## Thresholds
+## Scope Justification
 
-\```yaml
-critical: "> $500M (High-value target)"
-warning: "$100M-$500M (Medium risk)"
-acceptable: "< $100M (Lower risk)"
-\```
+NETWORK: cross-domain messaging/verification infrastructure is the relevant network surface, not automatic compromise of both chains' consensus. CUSTODY: locked assets or an authorized release path may be exposed where that design holds assets. APPLICATION: a consuming application may accept an invalid message or representation. Select only the surfaces present in the actual scenario.
+
+## Rationale for Action
+
+Ask what authorizes movement and what the user actually holds. A short explanation or explicit unknown supports ordinary qualitative judgement; no mandatory full bridge audit is imposed. A model can assume a specific compromise and conditional loss without claiming an event probability. Limit, avoid, monitor or accept exposure as feasible; stop when detail would not change the choice and revisit after route, version, verifier or authority changes.
+
+## Indicators
+
+- I:SIDECHAIN_INTEROPERABILITY: selected cross-domain path and completion assumptions; high uptime does not prove authentication safety.
+- I:EXPLOIT: scoped reported/suspected/confirmed incident distinction, not a calibrated vulnerability score.
+- I:SECURITY_GAP: relevant unresolved finding, not proof that an exploit will occur or that no unknown weaknesses remain.
+
+## Measures
+
+- M:BRIDGE_SECURITY: controls or exposure choices matched to the actual verifier/accounting path and actor authority. Multisignatures, delays, audits and insurance do not universally prevent loss.
 
 ## Related Risks
 
-- R:BRIDGE_EXPLOIT - Primary risk measured
+- R:L2_BRIDGE_VULNERABILITIES: L1/L2-specific instance where applicable; not an additional independent probability.
+- R:BRIDGE_VALIDATOR_ATTACKS: external verifier compromise only for designs relying on it.
+- R:CROSS_CHAIN_REENTRANCY: a possible asynchronous state/accounting path, not universal synchronous reentrancy.
+- R:PRICE_DECOUPLING: impaired backing/access can affect a representation's price under the actual claim/market mechanism.
+````
+
+The schemas describe required metadata: [risk schema](../schema/risk.schema.json), [indicator schema](../schema/indicator.schema.json) and [measure schema](../schema/measure.schema.json). Production relationship checks additionally require explained selected links, exact indicator-role coverage and derived reverse indexes. Empty selections with a reason are valid. A link describes applicability, not calibrated efficacy.
+
+This starter path reuses an existing mechanism and creates a qualitative assessment. New catalogue identities follow the [catalogue authoring contract](../../AGENT.md), including explicit compatibility-field handling; do not copy the displayed historical grades as defaults for a new entry. The ordinary assessment below needs no grades.
+
+## Write a short qualitative assessment
+
+Save this six-block brief as brief.json. Its IDs already exist in the canonical catalogue. These are deliberate teaching assumptions; no exact current deployment, account or occurrence probability is claimed.
+
+```json
+{
+  "subject": {
+    "kind": "PROTOCOL",
+    "label": "Illustrative bridge-use review"
+  },
+  "purpose": {
+    "question": "Which bridge dependency matters before relying on a cross-domain claim?",
+    "objective": "Understand verification and asset-release reliance without a current rating"
+  },
+  "context": {
+    "assumptions": [
+      "A deliberately described bridge use, not a verified live position.",
+      "No own borrowing, automatic recovery or universal bridge design is assumed."
+    ]
+  },
+  "findings": [
+    {
+      "risk": {
+        "id": "R:BRIDGE_EXPLOITS"
+      },
+      "applicability": "APPLICABLE",
+      "judgement": "A bridge verification or accounting failure could impair the selected claim; no present exploit is alleged.",
+      "rationale": "The review concerns a possible mechanism under explicit assumptions, not an incident forecast.",
+      "basis": [
+        {
+          "kind": "ANALYST_JUDGEMENT",
+          "note": "Illustrative qualitative reasoning; no current deployment or implemented protection verified."
+        }
+      ],
+      "suggestedMeasures": [
+        {
+          "measureId": "M:BRIDGE_SECURITY",
+          "rationale": "Match any proposed response to the actual verification/accounting boundary.",
+          "feasibility": "A holder can review, accept or limit reliance; deployment changes require the operator’s actual authority."
+        }
+      ]
+    }
+  ],
+  "balance": {
+    "protectiveFactors": [
+      "The assumed use introduces no own borrowing."
+    ],
+    "limitations": [
+      "The current deployment, verifier state and feasible exit have not been established."
+    ]
+  },
+  "conclusion": {
+    "decision": "WATCH",
+    "rationale": "The mechanism and relevant authority are understood for this limited teaching purpose.",
+    "stoppingReason": "Further measurements would not change this explanatory conclusion.",
+    "revisitTriggers": [
+      "A concrete live position, changed verification authority or executable response is being assessed."
+    ]
+  }
+}
 ```
 
----
+Keep likelihood, consequence, uncertainty and decision separate. DIRECT refers to the named observable aspect, not proof that the entire risk event has occurred. A possible bridge exposure does not imply an attack or require exhaustive investigation. If an unresolved premise changes the purpose, state it or defer that stronger conclusion.
 
-## ✅ Validation Workflow
+## Validate without changing definitions
 
-### Automated Validation
-
-The framework includes validation scripts to ensure data integrity:
+From the Treno monorepo root:
 
 ```bash
-cd scripts
-
-# Validate YAML structure
-npm run validate
-
-# Validate cross-references
-npm run validate-references
-
-# Run both
-npm run validate-all
+npm run validate:all --prefix packages/risk-catalogue/scripts
 ```
 
-### Common Validation Errors
+That command builds and runs production schema, reference, relationship, quality and methodology checks. Validation does not repair source files. Framework demo validation is separate; from the standalone framework root use npm run validate:demo:all. Its fixtures do not replace the production catalogue checks.
 
-**Error: "Indicator I:NONEXISTENT does not exist"**
-```
-Solution: Either create the indicator or remove the reference
-```
+To create the illustrative assessment, build the authoring CLI from the monorepo root and inspect its dry-run output first:
 
-**Error: "Invalid YAML frontmatter"**
-```
-Solution: Check YAML syntax - common issues:
-- Missing quotes around special characters
-- Incorrect indentation (use 2 spaces)
-- Missing required fields
-```
-
-**Error: "File naming convention violated"**
-```
-Solution: Files must follow pattern:
-- Risks: R:RISK_NAME.md
-- Indicators: I:INDICATOR_NAME.md
-- Measures: M:MEASURE_NAME.md
-```
-
----
-
-## 🎨 Customization Guide
-
-### Adding Custom Categories
-
-Edit `docs/categories.md` to add your own risk categories:
-
-```yaml
-custom_categories:
-  - INFRASTRUCTURE_RISK
-  - ECONOMIC_RISK  
-  - SOCIAL_RISK
-```
-
-### Creating Domain Extensions
-
-Follow the FIDLEG extension pattern in `extensions/fidleg/`:
-
-1. Create `extensions/[your-domain]/`
-2. Add schema extensions in `extensions/[your-domain]/schema/`
-3. Document in `extensions/[your-domain]/README.md`
-4. Provide examples in `demo/`
-
-### Protocol-Specific Risks
-
-Adapt the framework for specific protocols:
-
-```markdown
-# R:PROTOCOL_SPECIFIC_RISK.md
-
-Add protocol context:
-- Protocol name and version
-- Deployment addresses
-- Governance model
-- Historical incidents
-```
-
----
-
-## 🛠️ Advanced Usage
-
-### Generating Reports
-
-Use the framework data to generate risk reports:
-
-```javascript
-// Example: Parse all risks
-const risks = await parseRiskCatalogue('./demo/risks/');
-const criticalRisks = risks.filter(r => r.severity === 'CRITICAL');
-
-console.log(`Found ${criticalRisks.length} critical risks`);
-```
-
-### Integration with Dashboards
-
-The YAML frontmatter enables programmatic access:
-
-```python
-import yaml
-import glob
-
-# Load all risks
-for risk_file in glob.glob('demo/risks/*.md'):
-    with open(risk_file) as f:
-        content = f.read()
-        metadata = yaml.safe_load(content.split('---')[1])
-        print(f"{metadata['id']}: {metadata['severity']}")
-```
-
-### Continuous Integration
-
-Add to your CI/CD pipeline:
-
-```yaml
-# .github/workflows/validate.yml
-name: Validate Risk Catalogue
-
-on: [push, pull_request]
-
-jobs:
-  validate:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v2
-      - run: cd scripts && npm install
-      - run: cd scripts && npm run validate-all
-```
-
----
-
-## 🤝 Contributing
-
-Want to contribute to the framework? See [CONTRIBUTING.md](../CONTRIBUTING.md).
-
-### Contribution Workflow
-
-1. Fork the repository
-2. Create your risk/indicator/measure
-3. Run validation: `npm run validate-all`
-4. Submit a pull request
-5. Ensure CI passes
-
----
-
-## 📚 Next Steps
-
-### Beginner Path
-1. ✅ Complete this guide
-2. 📖 Read [Philosophy](./philosophy.md)
-3. 🔍 Explore [Demo Examples](../demo/)
-4. ✍️ Create your first risk
-
-### Intermediate Path
-1. 📊 Study [Assessment Guide](./assessment.md)
-2. 🎯 Create full risk-indicator-measure chain
-3. 🔬 Implement quantitative indicators
-4. 🧪 Develop automated monitoring
-
-### Advanced Path
-1. 🏗️ Build protocol-specific extension
-2. 🚀 Integrate with live dashboards
-3. 🤖 Automate risk assessments
-4. 🇨🇭 Explore [FIDLEG Extension](../extensions/fidleg/)
-
----
-
-## 🆘 Getting Help
-
-- **Documentation:** Browse `/docs` for detailed guides
-- **Examples:** Check `/demo` for production-ready templates
-- **Issues:** Open a GitHub issue for bugs or questions
-- **Email:** kontakt@benjamin-damm.ch
-
----
-
-## ⭐ Quick Reference
-
-### File Naming Patterns
-```
-R:DESCRIPTIVE_NAME.md     # Risks
-I:DESCRIPTIVE_NAME.md     # Indicators
-M:DESCRIPTIVE_NAME.md     # Measures
-A:DESCRIPTIVE_NAME.md     # Assessments
-```
-
-### Required YAML Fields
-```yaml
-# Risk
-id, title, category, type, scopes, owners, severity, probability, impact
-
-# Indicator
-id, title, type, version
-
-# Measure  
-id, title, type, version, effectiveness, cost
-```
-
-### Validation Commands
 ```bash
-npm run validate              # Schema validation
-npm run validate-references   # Cross-reference check
-npm run validate-all          # Complete validation
+npm run build --prefix packages/risk-catalogue/web3-open-risk-framework/scripts
+node packages/risk-catalogue/web3-open-risk-framework/scripts/dist/risk-cli.js methodology create --input brief.json --author "Example author" --dry-run
 ```
 
----
+After reviewing the output, replace --dry-run with --output new-assessment.json to create a new file. Existing files are never overwritten. The authoring command assigns assessment metadata and validates the v2 candidate; it does not generate grades, current measurements or independent review. Supply your actual author identity for real work.
 
-**🎉 Congratulations!** You're now ready to use the Web3 Open Risk Framework.
+When a forward definition relationship changes, explicitly synchronize its derived indexes before validating:
 
-Start by exploring the demo examples, then create your first risk assessment. Remember: the framework is designed to be extended and customized for your specific needs.
+```bash
+npm run sync:relationships --prefix packages/risk-catalogue/scripts
+npm run validate:all --prefix packages/risk-catalogue/scripts
+```
 
-Happy risk management! 🛡️
+The synchronization command writes only derived reverse indexes. It does not select new forward links, measure live values or verify semantic truth.
+
+## Add depth only when useful
+
+Use a short qualitative account of a relevant observation or response. Add a numerical metric only for a useful numerical claim, with its units, scope and support. A bridge balance alone is not an attack likelihood or a universal TVL risk band. Current measurements, empirical probabilities and verified treatments have additional requirements only when asserted. Do not copy inactive historical threshold examples into active rules.
+
+See [indicators](indicator.md), [measures](measure.md), [evidence](evidence.md), [review](review.md) and [risk evidence forms](types.md). Stop when more detail would not change the stated conclusion; record what would cause a revisit.
