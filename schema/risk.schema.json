@@ -233,6 +233,22 @@
         ],
         "description": "Risk category - see docs/categories.md for definitions"
       }
+    },
+    "indicatorRoles": {
+      "type": "object",
+      "description": "Role of each selected indicator in this reusable definition; not a score or required observation. Production authoring checks exact key coverage.",
+      "patternProperties": {
+        "^I:[A-Z0-9_.]+$": {
+          "type": "string",
+          "enum": [
+            "DIRECT",
+            "PRECONDITION",
+            "CONSEQUENCE",
+            "CONTEXT"
+          ]
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": true

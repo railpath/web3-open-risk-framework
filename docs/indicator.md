@@ -17,3 +17,7 @@ A described-object observation can support qualitative background when its objec
 ## Detailed interpretation when needed
 
 For active numerical thresholds use explicit metric/unit/domain, non-overlapping intervals, boundaries, context and support. The previous v1 threshold-policy runtime has been retired; historical examples remain archived. No threshold table, 100% influence or indicator weighting is mandatory for a quick qualitative judgement. Repeated dashboards sharing one feed do not automatically double the evidence or likelihood.
+
+## Catalogue link roles
+
+Risk indicatorRoles distinguish DIRECT, PRECONDITION, CONSEQUENCE and CONTEXT at each selected link. These are optional to the assessment input, not compulsory observations or scoring weights. Indicator Related Risks prose is a derived reverse index. See [relationships](relationships.md).

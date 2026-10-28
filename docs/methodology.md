@@ -38,4 +38,8 @@ A fictional holding worth 100 after a 50% price shock is worth 50; temporary acc
 
 ## Compatibility and scope
 
-`risk-methodology/v2` is the only active contract for authoring and validation. Retired v1 and mixed-profile inputs are rejected; historical reports/code remain archived in Git. Old definition-level MEDIUM ratings are not converted to new assessments. Existing catalogue entries remain unreviewed until the subsequent item-level review. This methodology makes no standards/compliance certification or empirically calibrated real-object rating claim.
+`risk-methodology/v2` is the only active contract for authoring and validation. Retired v1 and mixed-profile inputs are rejected; historical reports/code remain archived in Git. Old definition-level MEDIUM ratings are not converted to new assessments. Definition-level qualitative editorial readiness is recorded separately from actual-subject rating/implementation review. Source rating/review labels remain UNREVIEWED for those stronger claims. This methodology makes no standards/compliance certification or empirically calibrated real-object rating claim.
+
+## Internal consistency
+
+Use [relevance surfaces](scopes.md), [evidence forms](types.md) and [relationship selection](relationships.md). Legacy type does not prescribe assessment depth. The risk entry authors selected links; reverse lists are derived. Context, preconditions and consequences do not become event diagnoses or independent losses by being linked.

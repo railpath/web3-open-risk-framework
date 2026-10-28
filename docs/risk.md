@@ -6,4 +6,4 @@ An assessment references relevant entries and states its selected coverage. It n
 
 A short conditional judgement can use analyst reasoning and shared qualitative anchors; measurement, specialist calibration and independent review are optional unless claimed. Reuse context presets and support records rather than copying definitions into multiple catalogues. A related ID proves existence, not causality or independent loss potential.
 
-This implementation changes methodology/tooling, not the individual production definitions or their current links. See [methodology](methodology.md), [assessment](assessment.md) and [review](review.md).
+Production relationships follow [relationship authority and selection rules](relationships.md). See [methodology](methodology.md), [assessment](assessment.md) and [review](review.md).
