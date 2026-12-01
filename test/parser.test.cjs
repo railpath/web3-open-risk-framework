@@ -7,7 +7,10 @@ test('declared package and type entries exist and all canonical risks parse', ()
   const pkg = require('../package.json');
   assert.ok(fs.existsSync(path.resolve(__dirname, '..', pkg.types)));
   const risks = parser.listAllRisks();
-  assert.equal(risks.length, 124);
+  const catalogue = path.resolve(__dirname, '../../catalogue/risks');
+  const sourceFiles = fs.readdirSync(catalogue, { recursive: true }).filter(file => file.endsWith('.md'));
+  assert.ok(sourceFiles.length > 0);
+  assert.equal(risks.length, sourceFiles.length);
   assert.equal(new Set(risks.map(r => r.id)).size, risks.length);
   for (const risk of risks) {
     const parsed = parser.parseRisk(risk.filePath);
